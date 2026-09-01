@@ -47,9 +47,15 @@
 }
 
 .navbar__logo {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.3));
+    transition: filter var(--transition-normal);
+}
+
+[data-theme="light"] .navbar__logo {
+    filter: invert(0.92) drop-shadow(0 0 4px rgba(139, 30, 30, 0.2));
 }
 
 .navbar__name {

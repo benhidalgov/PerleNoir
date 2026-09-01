@@ -2,7 +2,7 @@
 
 Sitio web de portafolio para **Perle Noire**, una marca de diseño de vestuario. Construido con React + Vite y animaciones con Framer Motion.
 
-![Perle Noire](public/logo.png)
+![Perle Noire](public/logo-icon.png)
 
 ## ✨ Características
 

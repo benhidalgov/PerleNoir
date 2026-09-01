@@ -14,7 +14,7 @@ export default function Hero() {
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <img src="/logo.png" alt="Perle Noire Logo" className="hero__logo" />
+                    <img src="/logo-icon.png" alt="Perle Noire Logo" className="hero__logo" />
                 </motion.div>
 
                 <motion.div

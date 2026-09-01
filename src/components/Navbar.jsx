@@ -70,7 +70,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner">
         <a href="/" className="navbar__brand" onClick={handleBrandClick}>
-          <img src="/logo.png" alt="Perle Noire" className="navbar__logo" />
+          <img src="/logo-icon.png" alt="Perle Noire" className="navbar__logo" />
           <span className="navbar__name">Perle Noire</span>
         </a>
 

@@ -64,31 +64,106 @@
 }
 
 .hero__logo-container {
-    width: 180px;
-    height: 180px;
+    position: relative;
+    width: 164px;
+    height: 164px;
     border-radius: 50%;
-    background-color: var(--color-offwhite);
+    background: radial-gradient(circle at 40% 35%, #2e0c12 0%, #170508 70%, #0d0204 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 0;
+    margin-top: 14px;
     box-shadow:
-        0 8px 40px rgba(0, 0, 0, 0.3),
-        0 0 0 3px var(--color-red),
-        0 0 0 6px rgba(139, 30, 30, 0.3),
-        0 0 0 8px rgba(201, 169, 110, 0.15),
-        0 0 60px rgba(139, 30, 30, 0.15);
+        /* Inner golden bezel */
+        0 0 0 1px #8a6c38,
+        0 0 0 3px #c9a96e,
+        0 0 0 4px #f3dfb2,
+        0 0 0 6px #8a6c38,
+        /* Ruby enamel channel */
+        0 0 0 9px #3d0e14,
+        0 0 0 11px #8B1E1E,
+        /* Outer gold filigree ring */
+        0 0 0 13px #c9a96e,
+        0 0 0 15px rgba(201, 169, 110, 0.45),
+        /* Deep jewel depth & ambient glows */
+        0 14px 40px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(201, 169, 110, 0.25),
+        0 0 50px rgba(139, 30, 30, 0.3);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Top Locket Hanging Ring (Anilla de Orfebrería) */
+.hero__logo-container::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid #c9a96e;
+    background: radial-gradient(circle, #2A0D10 40%, transparent 60%);
+    box-shadow: 0 0 6px rgba(201, 169, 110, 0.6), inset 0 1px 2px rgba(255, 235, 180, 0.6);
+    z-index: 2;
+}
+
+/* Bottom Diamond Ornament (Dije de Remate) */
+.hero__logo-container::after {
+    content: '✦';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: #c9a96e;
+    text-shadow: 0 0 8px rgba(201, 169, 110, 0.8), 0 0 15px rgba(139, 30, 30, 0.6);
+    z-index: 2;
+}
+
+.hero__logo-container:hover {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 0 1px #a07e45,
+        0 0 0 3px #dfc488,
+        0 0 0 5px #fcedcc,
+        0 0 0 7px #a07e45,
+        0 0 0 10px #4d121a,
+        0 0 0 12px #a52a2a,
+        0 0 0 14px #dfc488,
+        0 0 0 16px rgba(223, 196, 136, 0.6),
+        0 18px 50px rgba(0, 0, 0, 0.9),
+        0 0 45px rgba(201, 169, 110, 0.4),
+        0 0 60px rgba(180, 45, 45, 0.45);
 }
 
 [data-theme="light"] .hero__logo-container {
-    background-color: var(--color-black); /* Lighter cream in light mode */
+    background: radial-gradient(circle at 40% 35%, #ffffff 0%, #f4edea 70%, #e8dcda 100%);
+    box-shadow:
+        0 0 0 1px #8a6c38,
+        0 0 0 3px #c9a96e,
+        0 0 0 4px #f3dfb2,
+        0 0 0 6px #8a6c38,
+        0 0 0 9px rgba(139, 30, 30, 0.15),
+        0 0 0 11px #8B1E1E,
+        0 0 0 13px #c9a96e,
+        0 0 0 15px rgba(201, 169, 110, 0.35),
+        0 14px 35px rgba(139, 30, 30, 0.18),
+        0 0 25px rgba(201, 169, 110, 0.2);
 }
 
-
 .hero__logo {
-    width: 100%;
-    height: 100%;
+    width: 76%;
+    height: 76%;
     object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(247, 245, 246, 0.3));
+    transition: filter var(--transition-normal);
+}
+
+[data-theme="light"] .hero__logo {
+    filter: invert(0.92) drop-shadow(0 0 8px rgba(139, 30, 30, 0.2));
 }
 
 .hero__title {
@@ -111,6 +186,7 @@
     font-size: clamp(0.7rem, 1.5vw, 0.85rem);
     color: rgba(247, 245, 246, 0.5);
     letter-spacing: 0.3em;
+    text-transform: uppercase;
     margin-top: -8px;
 }
 

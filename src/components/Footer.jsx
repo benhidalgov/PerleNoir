@@ -9,7 +9,7 @@ export default function Footer() {
         <footer className="footer">
             <div className="footer__inner">
                 <div className="footer__brand">
-                    <img src="/logo.png" alt="Perle Noire" className="footer__logo" />
+                    <img src="/logo-icon.png" alt="Perle Noire" className="footer__logo" />
                     <span className="footer__name">Perle Noire</span>
                 </div>
 
