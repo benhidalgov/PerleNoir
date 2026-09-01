@@ -5,7 +5,7 @@ import Projects from '../components/Projects';
 import About from '../components/About';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
-import { SilkThreadConnector, LaceDivider } from '../components/LaceDivider';
+import { GradualLaceDivider } from '../components/LaceDivider';
 
 export default function HomePage() {
   return (
@@ -13,16 +13,16 @@ export default function HomePage() {
       <Navbar />
       <main style={{ position: 'relative', overflow: 'hidden' }}>
         <Hero />
-        <SilkThreadConnector variant="gold" />
+        <GradualLaceDivider variant="gold" />
         <Manifesto />
-        <SilkThreadConnector variant="gold" />
+        <GradualLaceDivider variant="gold" />
         <Projects />
-        <SilkThreadConnector variant="gold" />
+        <GradualLaceDivider variant="gold" />
         <About />
-        <SilkThreadConnector variant="gold" />
+        <GradualLaceDivider variant="gold" />
         <Contact />
       </main>
-      <LaceDivider variant="gold" />
+      <GradualLaceDivider variant="gold" />
       <Footer />
     </>
   );

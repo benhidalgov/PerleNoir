@@ -351,26 +351,139 @@ export function OrnamentDivider() {
 }
 
 /**
- * Silk Thread Connector — Continuous vertical haute-couture transition
- * Unites sections with fine gothic lace, vertical silk thread and black pearl amulet.
+ * Gradual Lace Valance (Cenefa de Encaje de Bajada Gradual en V)
+ * Intricate, 100% transparent Victorian gothic triangular valance with concentric arches,
+ * dangling pearls, and delicate silk thread guide with glowing amulet.
  */
-export function SilkThreadConnector({ variant = 'gold', className = '' }) {
+export function GradualLaceValance({
+    variant = 'gold',
+    flip = false,
+    showAmulet = true,
+    className = '',
+    style = {}
+}) {
+    const uniqueId = useId().replace(/:/g, '');
+    const patternId = `gradual-lace-valance-${uniqueId}`;
+
     return (
-        <div className={`silk-connector silk-connector--${variant} ${className}`} aria-hidden="true">
-            <div className="silk-connector__guide">
-                <div className="silk-connector__line" />
-                <div className="silk-connector__pearl">
-                    <span className="silk-connector__symbol">✦</span>
+        <div
+            className={`gradual-lace-valance gradual-lace-valance--${variant} ${flip ? 'gradual-lace-valance--flip' : ''} ${className}`}
+            style={style}
+            aria-hidden="true"
+        >
+            {showAmulet && (
+                <div className="gradual-lace-valance__guide">
+                    <div className="gradual-lace-valance__line" />
+                    <div className="gradual-lace-valance__amulet">
+                        <span className="gradual-lace-valance__symbol">✦</span>
+                    </div>
+                    <div className="gradual-lace-valance__line" />
                 </div>
-                <div className="silk-connector__line" />
-            </div>
-            <LacePattern variant={variant} />
+            )}
+            
+            <svg
+                className="gradual-lace-valance__svg"
+                width="100%"
+                height="54"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <defs>
+                    <pattern
+                        id={patternId}
+                        width="60"
+                        height="54"
+                        patternUnits="userSpaceOnUse"
+                    >
+                        {/* 1. Pasacintas superior / Running top ribbon */}
+                        <line x1="0" y1="1" x2="60" y2="1" stroke="currentColor" strokeWidth="0.75" opacity="0.45" />
+                        <line x1="0" y1="5.5" x2="60" y2="5.5" stroke="currentColor" strokeWidth="0.45" opacity="0.3" />
+                        
+                        {/* Pasacintas running cross-stitch */}
+                        <path
+                            d="M0,1 L7.5,5.5 L15,1 L22.5,5.5 L30,1 L37.5,5.5 L45,1 L52.5,5.5 L60,1"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.4"
+                            opacity="0.25"
+                        />
+                        {/* Header eyelets */}
+                        <circle cx="15" cy="3.2" r="0.9" fill="currentColor" opacity="0.6" />
+                        <circle cx="30" cy="3.2" r="1.1" fill="currentColor" opacity="0.85" />
+                        <circle cx="45" cy="3.2" r="0.9" fill="currentColor" opacity="0.6" />
+
+                        {/* 2. Main Chevron V-point triangular borders */}
+                        <path
+                            d="M0,5.5 L30,42 L60,5.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.95"
+                            opacity="0.8"
+                        />
+                        <path
+                            d="M0,8 L30,40 L60,8"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.4"
+                            opacity="0.3"
+                        />
+
+                        {/* 3. Concentric Gothic Hanging Arches */}
+                        <path
+                            d="M5,9 Q30,24 55,9"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.55"
+                            opacity="0.4"
+                        />
+                        <path
+                            d="M9,13.5 Q30,31 51,13.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.65"
+                            opacity="0.55"
+                        />
+                        <path
+                            d="M14,19 Q30,37.5 46,19"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="0.75"
+                            opacity="0.7"
+                        />
+
+                        {/* 4. Radiating Filigree Spokes */}
+                        <line x1="30" y1="5.5" x2="30" y2="33" stroke="currentColor" strokeWidth="0.45" opacity="0.4" />
+                        <line x1="18" y1="5.5" x2="26" y2="28" stroke="currentColor" strokeWidth="0.35" opacity="0.25" />
+                        <line x1="42" y1="5.5" x2="34" y2="28" stroke="currentColor" strokeWidth="0.35" opacity="0.25" />
+
+                        {/* 5. Picot Pearls along the chevron diagonal edges */}
+                        <circle cx="6" cy="12.8" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="12" cy="20.1" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="18" cy="27.4" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="24" cy="34.7" r="0.85" fill="currentColor" opacity="0.7" />
+
+                        <circle cx="36" cy="34.7" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="42" cy="27.4" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="48" cy="20.1" r="0.85" fill="currentColor" opacity="0.7" />
+                        <circle cx="54" cy="12.8" r="0.85" fill="currentColor" opacity="0.7" />
+
+                        {/* Center internal decorative pearl */}
+                        <circle cx="30" cy="19.5" r="1.2" fill="currentColor" opacity="0.85" />
+
+                        {/* 6. Dangling Pearl Drop at V-Apex */}
+                        <line x1="30" y1="42" x2="30" y2="47" stroke="currentColor" strokeWidth="0.6" opacity="0.75" />
+                        <circle cx="30" cy="49.5" r="1.5" fill="currentColor" opacity="0.9" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="54" fill={`url(#${patternId})`} />
+            </svg>
         </div>
     );
 }
+
+export const GradualLaceDivider = GradualLaceValance;
 
 export function RedStripe() {
     return <div className="red-stripe" aria-hidden="true" />;
 }
 
-export default LaceDivider;
+export default GradualLaceValance;

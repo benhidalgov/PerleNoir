@@ -3,10 +3,9 @@
    ========================================== */
 
 .contact {
-    background: radial-gradient(circle at 50% 45%, #22080c 0%, #140406 60%, #090203 100%);
+    background: linear-gradient(180deg, var(--color-burgundy) 0%, var(--color-burgundy) 75%, var(--color-black) 100%);
     position: relative;
     overflow: hidden;
-    transition: background var(--transition-normal);
 }
 
 /* Lace texture */
@@ -26,29 +25,25 @@
             rgba(247, 245, 246, 0.015) 30px,
             rgba(247, 245, 246, 0.015) 31px);
     pointer-events: none;
-    z-index: 0;
 }
 
-/* Candlelight focal & ruby sanctuary glow */
+/* Atmospheric glow */
 .contact::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.06) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.2) 0%, transparent 65%);
+        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.12) 0%, transparent 60%);
     pointer-events: none;
-    z-index: 0;
 }
 
 [data-theme="light"] .contact {
-    background: radial-gradient(circle at 50% 45%, #f6eee8 0%, #eee3db 60%, #e6d8ce 100%);
+    background: var(--color-black);
 }
 
 [data-theme="light"] .contact::after {
     background:
-        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.08) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.05) 0%, transparent 60%);
+        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.04) 0%, transparent 60%);
 }
 
 
@@ -214,8 +209,27 @@
 }
 
 [data-theme="light"] .contact__social-link {
-    border-color: rgba(26, 7, 9, 0.2);
+    border-color: rgba(139, 30, 30, 0.25);
     color: rgba(26, 7, 9, 0.7);
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] .contact__item {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px 24px;
+    border-radius: 8px;
+    border: 1px solid rgba(139, 30, 30, 0.18);
+    box-shadow: 0 4px 18px rgba(139, 30, 30, 0.05);
+}
+
+[data-theme="light"] .contact__icon {
+    background-color: rgba(139, 30, 30, 0.1);
+    border-color: rgba(139, 30, 30, 0.3);
+    color: #8B1E1E;
+}
+
+[data-theme="light"] .contact__value {
+    color: #1a0709;
 }
 
 

@@ -3,10 +3,9 @@
    ========================================== */
 
 .projects {
-    background: radial-gradient(circle at 50% 30%, #1a0709 0%, #120406 60%, #090203 100%);
+    background: linear-gradient(180deg, var(--color-burgundy-dark) 0%, var(--color-burgundy-dark) 80%, var(--color-black) 100%);
     position: relative;
     overflow: hidden;
-    transition: background var(--transition-normal);
 }
 
 /* Lace crosshatch texture */
@@ -26,29 +25,27 @@
             rgba(139, 30, 30, 0.03) 40px,
             rgba(139, 30, 30, 0.03) 41px);
     pointer-events: none;
-    z-index: 0;
 }
 
-/* Candlelight focal & ruby gallery glow */
+/* Red atmospheric glow */
 .projects::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 50% 15%, rgba(201, 169, 110, 0.06) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.16) 0%, transparent 60%);
+        radial-gradient(ellipse at 70% 30%, rgba(139, 30, 30, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 70%, rgba(42, 13, 16, 0.1) 0%, transparent 50%);
     pointer-events: none;
-    z-index: 0;
 }
 
 [data-theme="light"] .projects {
-    background: radial-gradient(circle at 50% 30%, #f7f1ec 0%, #efe7e1 60%, #e8ddd6 100%);
+    background: var(--color-black);
 }
 
 [data-theme="light"] .projects::after {
     background:
-        radial-gradient(circle at 50% 15%, rgba(201, 169, 110, 0.08) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.05) 0%, transparent 60%);
+        radial-gradient(ellipse at 70% 30%, rgba(139, 30, 30, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 70%, rgba(139, 30, 30, 0.03) 0%, transparent 50%);
 }
 
 
@@ -169,7 +166,31 @@
 }
 
 [data-theme="light"] .project-card__overlay--visible {
-    background: linear-gradient(to right, rgba(245, 240, 237, 0.95) 0%, rgba(245, 240, 237, 0.6) 40%, transparent 80%);
+    background: linear-gradient(to right, rgba(249, 246, 243, 0.96) 0%, rgba(249, 246, 243, 0.75) 45%, transparent 85%);
+}
+
+[data-theme="light"] .project-card {
+    border: 1px solid rgba(139, 30, 30, 0.22);
+    box-shadow: 0 10px 30px rgba(139, 30, 30, 0.08);
+}
+
+[data-theme="light"] .project-card__tag {
+    background-color: rgba(139, 30, 30, 0.1);
+    border-color: rgba(139, 30, 30, 0.4);
+    color: #8B1E1E;
+}
+
+[data-theme="light"] .project-card__title {
+    color: #1a0709;
+}
+
+[data-theme="light"] .project-card__description {
+    color: rgba(26, 7, 9, 0.75);
+}
+
+[data-theme="light"] .project-card__cta {
+    color: #8B1E1E;
+    border-bottom-color: #8B1E1E;
 }
 
 

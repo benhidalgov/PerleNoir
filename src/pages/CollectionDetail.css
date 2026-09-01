@@ -256,6 +256,29 @@
   border-radius: 8px;
 }
 
+[data-theme="light"] .collection-hero {
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f7f2ed 60%, #ece2da 100%);
+}
+
+[data-theme="light"] .collection-hero__title {
+  color: #1a0709;
+}
+
+[data-theme="light"] .collection-hero__subtitle {
+  color: #8B1E1E;
+}
+
+[data-theme="light"] .collection-gallery__item {
+  background: #ffffff;
+  border: 1px solid rgba(139, 30, 30, 0.2);
+  box-shadow: 0 4px 18px rgba(139, 30, 30, 0.06);
+}
+
+[data-theme="light"] .collection-gallery__caption {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95), transparent);
+  color: #1a0709;
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   .collection-hero {

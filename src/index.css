@@ -65,11 +65,12 @@
 }
 
 [data-theme="light"] {
-  --color-black: #f5f0ed; /* Cream/ivory background */
-  --color-offwhite: #1a0709; /* Dark burgundy text */
-  --color-burgundy: #ebe3df; /* Light alternate background */
-  --color-burgundy-dark: #e0d0c8;
+  --color-black: #faf8f6; /* Ivory porcelain base */
+  --color-offwhite: #1a0709; /* Deep velvet burgundy text */
+  --color-burgundy: #faf8f6; /* Seamless background matching base */
+  --color-burgundy-dark: #f5f0ed; /* Soft tone */
   --color-gold-light: #8B1E1E; /* Darker accent for subtitle */
+  --color-gold: #b38947; /* Antique gold lace */
 }
 
 /* Reset & Base */

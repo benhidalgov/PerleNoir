@@ -8,11 +8,10 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    background: radial-gradient(circle at 50% 35%, #22090d 0%, #140507 50%, #0a0304 100%);
+    background: linear-gradient(180deg, var(--color-burgundy) 0%, var(--color-burgundy) 75%, var(--color-black) 100%);
     position: relative;
     overflow: hidden;
     padding: var(--space-md);
-    transition: background var(--transition-normal);
 }
 
 /* Lace texture overlay */
@@ -21,44 +20,41 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 50% 45%,
-            rgba(201, 169, 110, 0.08) 0%,
-            transparent 65%),
+        radial-gradient(circle at 50% 50%,
+            rgba(201, 169, 110, 0.06) 0%,
+            transparent 70%),
         repeating-linear-gradient(45deg,
             transparent,
             transparent 20px,
-            rgba(139, 30, 30, 0.035) 20px,
-            rgba(139, 30, 30, 0.035) 21px),
+            rgba(139, 30, 30, 0.04) 20px,
+            rgba(139, 30, 30, 0.04) 21px),
         repeating-linear-gradient(-45deg,
             transparent,
             transparent 20px,
-            rgba(139, 30, 30, 0.035) 20px,
-            rgba(139, 30, 30, 0.035) 21px);
+            rgba(139, 30, 30, 0.04) 20px,
+            rgba(139, 30, 30, 0.04) 21px);
     pointer-events: none;
-    z-index: 0;
 }
 
-/* Candlelight & ruby ambient glow behind hero relicario */
+/* Red accent glow behind hero */
 .hero::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 50% 30%, rgba(201, 169, 110, 0.08) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 65%, rgba(139, 30, 30, 0.22) 0%, transparent 60%),
-        radial-gradient(ellipse at 50% 100%, rgba(42, 13, 16, 0.3) 0%, transparent 50%);
+        radial-gradient(ellipse at 20% 80%, rgba(139, 30, 30, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 30, 30, 0.08) 0%, transparent 50%);
     pointer-events: none;
-    z-index: 0;
 }
 
 [data-theme="light"] .hero {
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f6f0ec 60%, #eee4de 100%);
+    background: var(--color-black);
 }
 
 [data-theme="light"] .hero::after {
     background:
-        radial-gradient(circle at 50% 30%, rgba(201, 169, 110, 0.12) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 65%, rgba(139, 30, 30, 0.06) 0%, transparent 60%);
+        radial-gradient(ellipse at 20% 80%, rgba(139, 30, 30, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 30, 30, 0.02) 0%, transparent 50%);
 }
 
 
