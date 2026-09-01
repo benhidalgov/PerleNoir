@@ -3,11 +3,11 @@ import AtmosphereParticles from './AtmosphereParticles';
 import './Entrance.css';
 
 /**
- * Clean & Luminous Spider Web — Perfectly centered on the logo origin
+ * Clean & Luminous Spider Web — Centered on the logo origin
  */
 const SpiderWeb = () => {
     const spokes = 14;
-    // Concentric rings expanding outward from the logo
+    // Concentric rings expanding outward
     const rings = [35, 52, 70, 88, 108, 128, 148, 168, 188];
 
     return (
@@ -90,22 +90,26 @@ export default function Entrance() {
             {/* Background Ethereal Particles */}
             <AtmosphereParticles count={24} interactive={false} />
 
-            {/* Luminous Spider Web centered at (0,0) */}
+            {/* Luminous Spider Web */}
             <SpiderWeb />
 
-            {/* Centered Logo Piece (Dead Center 50% 50%) */}
+            {/* Centered Transparent Mascot Silhouette */}
             <div className="entrance__centerpiece">
                 <motion.div
-                    className="entrance__logo-container"
-                    initial={{ scale: 0.85, opacity: 0 }}
+                    className="entrance__logo-wrapper"
+                    initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <img src="/logo.png" alt="Perle Noire Logo" className="entrance__logo" />
+                    <img
+                        src="/logo-icon.png"
+                        alt="Perle Noire"
+                        className="entrance__logo-icon"
+                    />
                 </motion.div>
             </div>
 
-            {/* Brand Typography & Tagline directly below center */}
+            {/* Brand Typography & Tagline directly below */}
             <div className="entrance__text-wrapper">
                 <motion.div
                     className="entrance__divider"

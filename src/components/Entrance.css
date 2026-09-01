@@ -16,19 +16,19 @@
     transition: background-color var(--transition-normal);
 }
 
-/* Atmospheric central glow that illuminates the spiderweb */
+/* Atmospheric central glow */
 .entrance::before {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(165, 42, 42, 0.28) 0%, rgba(139, 30, 30, 0.16) 45%, transparent 70%),
+        radial-gradient(ellipse at 50% 50%, rgba(165, 42, 42, 0.3) 0%, rgba(139, 30, 30, 0.16) 45%, transparent 70%),
         radial-gradient(ellipse at 50% 85%, rgba(65, 18, 24, 0.6) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
 }
 
-/* Subtle border vignette (softened so threads stay visible) */
+/* Subtle border vignette */
 .entrance::after {
     content: '';
     position: absolute;
@@ -63,7 +63,7 @@
     filter: drop-shadow(0 0 1px rgba(180, 45, 45, 0.4));
 }
 
-/* Central Logo Centerpiece — EXACT (50%, 50%) */
+/* Central Mascot Silhouette Centerpiece — Dead Center (50%, 50%) */
 .entrance__centerpiece {
     position: absolute;
     top: 50%;
@@ -73,36 +73,29 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    pointer-events: none;
 }
 
-/* Logo Container */
-.entrance__logo-container {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    background-color: var(--color-offwhite);
+.entrance__logo-wrapper {
+    width: 150px;
+    height: 110px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.7),
-        0 0 0 2px var(--color-red-dark),
-        0 0 0 4px rgba(139, 30, 30, 0.3),
-        0 0 35px rgba(139, 30, 30, 0.4);
-    transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
+    filter: drop-shadow(0 0 12px rgba(247, 245, 246, 0.4)) drop-shadow(0 0 25px rgba(180, 45, 45, 0.5));
+    transition: filter var(--transition-normal);
 }
 
-.entrance__logo {
+.entrance__logo-icon {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-/* Typography Wrapper — Positioned below center logo */
+/* Typography Wrapper — Positioned below the transparent mascot */
 .entrance__text-wrapper {
     position: absolute;
-    top: calc(50% + 80px);
+    top: calc(50% + 68px);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -206,12 +199,8 @@
     filter: none;
 }
 
-[data-theme="light"] .entrance__logo-container {
-    background-color: #ffffff;
-    box-shadow:
-        0 10px 40px rgba(139, 30, 30, 0.12),
-        0 0 0 2px rgba(139, 30, 30, 0.4),
-        0 0 0 4px rgba(201, 169, 110, 0.25);
+[data-theme="light"] .entrance__logo-wrapper {
+    filter: invert(0.92) drop-shadow(0 0 10px rgba(139, 30, 30, 0.2));
 }
 
 [data-theme="light"] .entrance__title {
@@ -239,14 +228,13 @@
 }
 
 @media (max-width: 768px) {
-    .entrance__logo-container {
-        width: 110px;
-        height: 110px;
-        padding: 14px;
+    .entrance__logo-wrapper {
+        width: 125px;
+        height: 95px;
     }
 
     .entrance__text-wrapper {
-        top: calc(50% + 68px);
+        top: calc(50% + 56px);
         gap: 6px;
     }
 }
