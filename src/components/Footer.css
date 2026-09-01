@@ -3,8 +3,15 @@
    ========================================== */
 
 .footer {
-    background-color: var(--color-black);
-    padding: var(--space-md) var(--space-md);
+    background: linear-gradient(180deg, #090203 0%, #050102 100%);
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    position: relative;
+    z-index: 2;
+    transition: background var(--transition-normal);
+}
+
+[data-theme="light"] .footer {
+    background: linear-gradient(180deg, #e6d8ce 0%, #ded0c5 100%);
 }
 
 .footer__inner {

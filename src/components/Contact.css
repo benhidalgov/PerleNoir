@@ -3,9 +3,10 @@
    ========================================== */
 
 .contact {
-    background-color: var(--color-burgundy);
+    background: radial-gradient(circle at 50% 45%, #22080c 0%, #140406 60%, #090203 100%);
     position: relative;
     overflow: hidden;
+    transition: background var(--transition-normal);
 }
 
 /* Lace texture */
@@ -25,21 +26,29 @@
             rgba(247, 245, 246, 0.015) 30px,
             rgba(247, 245, 246, 0.015) 31px);
     pointer-events: none;
+    z-index: 0;
 }
 
-/* Atmospheric glow */
+/* Candlelight focal & ruby sanctuary glow */
 .contact::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.12) 0%, transparent 60%);
+        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.06) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.2) 0%, transparent 65%);
     pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="light"] .contact {
+    background: radial-gradient(circle at 50% 45%, #f6eee8 0%, #eee3db 60%, #e6d8ce 100%);
 }
 
 [data-theme="light"] .contact::after {
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.04) 0%, transparent 60%);
+        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 60%, rgba(139, 30, 30, 0.05) 0%, transparent 60%);
 }
 
 

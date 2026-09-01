@@ -5,24 +5,24 @@ import Projects from '../components/Projects';
 import About from '../components/About';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
-import { LacePattern, RedStripe } from '../components/LaceDivider';
-import { LaceDivider } from '../components/LaceDivider';
+import { SilkThreadConnector, LaceDivider } from '../components/LaceDivider';
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main style={{ position: 'relative', overflow: 'hidden' }}>
         <Hero />
+        <SilkThreadConnector variant="gold" />
         <Manifesto />
-        <RedStripe />
+        <SilkThreadConnector variant="gold" />
         <Projects />
-        <LacePattern variant="light" />
+        <SilkThreadConnector variant="gold" />
         <About />
-        <LaceDivider variant="light" />
+        <SilkThreadConnector variant="gold" />
         <Contact />
       </main>
-      <RedStripe />
+      <LaceDivider variant="gold" />
       <Footer />
     </>
   );

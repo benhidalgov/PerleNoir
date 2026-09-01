@@ -350,6 +350,25 @@ export function OrnamentDivider() {
     );
 }
 
+/**
+ * Silk Thread Connector — Continuous vertical haute-couture transition
+ * Unites sections with fine gothic lace, vertical silk thread and black pearl amulet.
+ */
+export function SilkThreadConnector({ variant = 'gold', className = '' }) {
+    return (
+        <div className={`silk-connector silk-connector--${variant} ${className}`} aria-hidden="true">
+            <div className="silk-connector__guide">
+                <div className="silk-connector__line" />
+                <div className="silk-connector__pearl">
+                    <span className="silk-connector__symbol">✦</span>
+                </div>
+                <div className="silk-connector__line" />
+            </div>
+            <LacePattern variant={variant} />
+        </div>
+    );
+}
+
 export function RedStripe() {
     return <div className="red-stripe" aria-hidden="true" />;
 }
