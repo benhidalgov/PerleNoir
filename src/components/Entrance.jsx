@@ -55,7 +55,7 @@ const SpiderWeb = () => {
                     if (i === 0) {
                         d += `M ${x1},${y1} `;
                     }
-        Q            d += `Q ${cx},${cy} ${x2},${y2} `;
+                    d += `Q ${cx},${cy} ${x2},${y2} `;
                 }
 
                 return (
