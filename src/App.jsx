@@ -19,11 +19,15 @@ function ScrollToTop() {
 function App() {
   const [showEntrance, setShowEntrance] = useState(true);
 
+  const handleEnter = () => {
+    setShowEntrance(false);
+  };
+
   // Manage entrance timing securely in the root level
   useEffect(() => {
     if (showEntrance) {
-      // Allow 4.5 seconds for the gothic entrance animation before hiding it
-      const timer = setTimeout(() => setShowEntrance(false), 4500);
+      // Automatic smooth transition after 4.2 seconds of intro
+      const timer = setTimeout(() => setShowEntrance(false), 4200);
       return () => clearTimeout(timer);
     }
   }, [showEntrance]);
@@ -34,7 +38,7 @@ function App() {
       <CustomCursor />
       
       <AnimatePresence mode="wait">
-        {showEntrance && <Entrance key="entrance" />}
+        {showEntrance && <Entrance key="entrance" onEnter={handleEnter} />}
       </AnimatePresence>
       
       {!showEntrance && (

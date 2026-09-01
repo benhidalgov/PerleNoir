@@ -5,11 +5,27 @@ import './ThemeToggle.css';
 export default function ThemeToggle() {
   const [theme, setTheme] = useState('dark');
 
-  // Load from local storage or default to dark
   useEffect(() => {
-    const savedTheme = localStorage.getItem('perle-noire-theme') || 'dark';
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
+    // Check saved theme or match browser preference
+    const savedTheme = localStorage.getItem('perle-noire-theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const initialTheme = savedTheme || (prefersLight ? 'light' : 'dark');
+
+    setTheme(initialTheme);
+    document.documentElement.setAttribute('data-theme', initialTheme);
+
+    // Listen to browser theme changes if user hasn't explicitly set preference
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const handleSystemThemeChange = (e) => {
+      if (!localStorage.getItem('perle-noire-theme')) {
+        const newTheme = e.matches ? 'light' : 'dark';
+        setTheme(newTheme);
+        document.documentElement.setAttribute('data-theme', newTheme);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
   }, []);
 
   const toggleTheme = () => {
@@ -20,17 +36,17 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button 
+    <button
       className={`theme-toggle ${theme === 'light' ? 'theme-toggle--light' : ''}`}
       onClick={toggleTheme}
-      aria-label="Toggle Theme"
-      title={theme === 'dark' ? "Modo Vigilia (Claro)" : "Modo Umbral (Oscuro)"}
+      aria-label="Alternar tema"
+      title={theme === 'dark' ? 'Modo Vigilia (Claro)' : 'Modo Umbral (Oscuro)'}
     >
       <motion.div
         className="theme-toggle__icon"
         initial={false}
         animate={{ rotate: theme === 'light' ? 180 : 0 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
+        transition={{ duration: 0.5, ease: 'easeInOut' }}
       >
         {theme === 'dark' ? (
           // Moon icon (Umbral)

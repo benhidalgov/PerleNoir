@@ -1,63 +1,77 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import AtmosphereParticles from './AtmosphereParticles';
 import './Entrance.css';
 
+/**
+ * Clean & Delicate Spider Web
+ */
 const SpiderWeb = () => {
-    const spokes = 12;
-    // Rings from center outwards, expanding to cover the screen
-    const rings = [15, 30, 45, 60, 75, 90, 105, 120, 135, 150];
+    const spokes = 14;
+    const rings = [18, 34, 52, 70, 88, 106, 124, 144, 164];
 
     return (
-        <svg className="entrance__web" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">
-            {/* Spokes */}
-            {[...Array(spokes)].map((_, i) => {
-                const angle = (i * 360 / spokes * Math.PI) / 180;
-                const x2 = 160 * Math.cos(angle);
-                const y2 = 160 * Math.sin(angle);
+        <svg
+            className="entrance__web"
+            viewBox="-180 -180 360 360"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+        >
+            {/* Radial Spokes */}
+            {Array.from({ length: spokes }).map((_, i) => {
+                const angle = ((i * 360) / spokes * Math.PI) / 180;
+                const x2 = 180 * Math.cos(angle);
+                const y2 = 180 * Math.sin(angle);
                 return (
                     <motion.line
                         key={`spoke-${i}`}
-                        x1="0" y1="0" x2={x2} y2={y2}
+                        x1="0"
+                        y1="0"
+                        x2={x2}
+                        y2={y2}
                         className="spider-spoke"
                         initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.5, ease: "easeOut" }}
+                        animate={{ pathLength: 1, opacity: 0.6 }}
+                        transition={{ duration: 1.6, delay: i * 0.04, ease: "easeOut" }}
                     />
                 );
             })}
-            
-            {/* Connecting Threads with a subtle sag for realism */}
+
+            {/* Connecting Threads with realistic sag */}
             {rings.map((r, ringIndex) => {
                 let d = "";
-                for(let i=0; i < spokes; i++) {
-                    const a1 = (i * 360 / spokes * Math.PI) / 180;
-                    const a2 = ((i + 1) * 360 / spokes * Math.PI) / 180;
+                for (let i = 0; i < spokes; i++) {
+                    const a1 = ((i * 360) / spokes * Math.PI) / 180;
+                    const a2 = (((i + 1) * 360) / spokes * Math.PI) / 180;
                     const x1 = r * Math.cos(a1);
                     const y1 = r * Math.sin(a1);
                     const x2 = r * Math.cos(a2);
                     const y2 = r * Math.sin(a2);
-                    
+
                     const midA = ((i + 0.5) * 360 / spokes * Math.PI) / 180;
-                    const ctrlR = r * 0.85; // Sag towards center
+                    const ctrlR = r * 0.86; // Sag toward center
                     const cx = ctrlR * Math.cos(midA);
                     const cy = ctrlR * Math.sin(midA);
-                    
+
                     if (i === 0) {
                         d += `M ${x1},${y1} `;
                     }
-                    d += `Q ${cx},${cy} ${x2},${y2} `;
+        Q            d += `Q ${cx},${cy} ${x2},${y2} `;
                 }
-                
+
                 return (
                     <motion.path
                         key={`ring-${ringIndex}`}
                         d={d}
                         className="spider-thread"
                         initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.5, delay: 0.3 + ringIndex * 0.15, ease: "easeInOut" }}
+                        animate={{ pathLength: 1, opacity: 0.45 }}
+                        transition={{
+                            duration: 1.6,
+                            delay: 0.25 + ringIndex * 0.12,
+                            ease: "easeInOut",
+                        }}
                     />
-                )
+                );
             })}
         </svg>
     );
@@ -69,38 +83,75 @@ export default function Entrance() {
             className="entrance"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05, filter: "blur(5px)" }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
+            exit={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
+            {/* Background Ethereal Particles */}
+            <AtmosphereParticles count={24} interactive={false} />
+
+            {/* Clean Spider Web */}
             <SpiderWeb />
+
             <div className="entrance__content">
-                <div aria-hidden="true" /> {/* Top spacer for grid balancing */}
-                
+                {/* Spacer */}
+                <div aria-hidden="true" className="entrance__spacer" />
+
+                {/* Central Logo Container */}
                 <motion.div
                     className="entrance__logo-container"
-                    initial={{ scale: 0.85, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1.2, delay: 0.5, ease: 'easeOut' }}
+                    initial={{ scale: 0.85, opacity: 0, y: 10 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
                     <img src="/logo.png" alt="Perle Noire Logo" className="entrance__logo" />
                 </motion.div>
 
+                {/* Brand Typography & Tagline */}
                 <div className="entrance__text-wrapper">
                     <motion.div
                         className="entrance__divider"
-                        initial={{ width: 0 }}
-                        animate={{ width: 80 }}
-                        transition={{ duration: 1, delay: 1.2, ease: 'easeInOut' }}
+                        initial={{ width: 0, opacity: 0 }}
+                        animate={{ width: 90, opacity: 1 }}
+                        transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
                     />
 
-                    <motion.div
-                        className="entrance__text"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.6 }}
+                    <motion.h1
+                        className="entrance__title"
+                        initial={{ opacity: 0, y: 15, letterSpacing: '0.2em' }}
+                        animate={{ opacity: 1, y: 0, letterSpacing: '0.4em' }}
+                        transition={{ duration: 1, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
                     >
                         PERLE NOIRE
+                    </motion.h1>
+
+                    <motion.div
+                        className="entrance__ornament-center"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: 1.5, duration: 0.6 }}
+                    >
+                        <div className="entrance__ornament-line" />
+                        <span className="entrance__ornament-symbol">✦</span>
+                        <div className="entrance__ornament-line" />
                     </motion.div>
+
+                    <motion.p
+                        className="entrance__tagline"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 1.7 }}
+                    >
+                        De la sombra nace nuestro brillo
+                    </motion.p>
+
+                    <motion.p
+                        className="entrance__sub"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.8, delay: 2.1 }}
+                    >
+                        Moda Alternativa &amp; Alta Sensibilidad
+                    </motion.p>
                 </div>
             </div>
         </motion.div>
