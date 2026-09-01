@@ -7,7 +7,7 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #0d0406;
+    background-color: #120508;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -16,28 +16,29 @@
     transition: background-color var(--transition-normal);
 }
 
-/* Subtle background vignette */
+/* Atmospheric central glow that illuminates the spiderweb */
 .entrance::before {
     content: '';
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.15) 0%, transparent 65%),
-        radial-gradient(ellipse at 50% 90%, rgba(42, 13, 16, 0.4) 0%, transparent 60%);
+        radial-gradient(ellipse at 50% 50%, rgba(165, 42, 42, 0.28) 0%, rgba(139, 30, 30, 0.16) 45%, transparent 70%),
+        radial-gradient(ellipse at 50% 85%, rgba(65, 18, 24, 0.6) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
 }
 
+/* Subtle border vignette (softened so threads stay visible) */
 .entrance::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(5, 2, 3, 0.9) 100%);
+    background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(10, 3, 5, 0.7) 100%);
     pointer-events: none;
     z-index: 0;
 }
 
-/* Spider Web SVG Styling */
+/* Spider Web SVG Styling — Clear & Luminous */
 .entrance__web {
     position: absolute;
     inset: 0;
@@ -46,18 +47,19 @@
     pointer-events: none;
     z-index: 1;
     transform: rotate(12deg);
-    opacity: 0.7;
+    opacity: 0.9;
 }
 
 .spider-spoke {
-    stroke: var(--color-red-dark);
-    stroke-width: 0.45;
+    stroke: rgba(210, 75, 75, 0.7);
+    stroke-width: 0.75;
 }
 
 .spider-thread {
     fill: none;
-    stroke: var(--color-red);
-    stroke-width: 0.3;
+    stroke: rgba(225, 95, 95, 0.65);
+    stroke-width: 0.6;
+    filter: drop-shadow(0 0 1px rgba(180, 45, 45, 0.4));
 }
 
 /* Grid Layout */
@@ -91,7 +93,8 @@
     box-shadow:
         0 10px 40px rgba(0, 0, 0, 0.7),
         0 0 0 2px var(--color-red-dark),
-        0 0 0 4px rgba(139, 30, 30, 0.2);
+        0 0 0 4px rgba(139, 30, 30, 0.3),
+        0 0 35px rgba(139, 30, 30, 0.4);
     transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
@@ -130,7 +133,7 @@
     font-size: clamp(1.4rem, 3.5vw, 1.9rem);
     color: var(--color-offwhite);
     font-weight: 400;
-    text-shadow: 0 0 20px rgba(139, 30, 30, 0.4);
+    text-shadow: 0 0 20px rgba(139, 30, 30, 0.5);
     margin: 0;
     transition: color var(--transition-normal);
 }
@@ -169,7 +172,7 @@
     font-size: clamp(0.65rem, 1.5vw, 0.75rem);
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: rgba(247, 245, 246, 0.4);
+    color: rgba(247, 245, 246, 0.5);
     margin-top: 2px;
     transition: color var(--transition-normal);
 }
@@ -193,13 +196,14 @@
 }
 
 [data-theme="light"] .spider-spoke {
-    stroke: rgba(139, 30, 30, 0.55);
-    stroke-width: 0.5;
+    stroke: rgba(139, 30, 30, 0.65);
+    stroke-width: 0.65;
 }
 
 [data-theme="light"] .spider-thread {
-    stroke: rgba(139, 30, 30, 0.4);
-    stroke-width: 0.35;
+    stroke: rgba(139, 30, 30, 0.55);
+    stroke-width: 0.5;
+    filter: none;
 }
 
 [data-theme="light"] .entrance__logo-container {

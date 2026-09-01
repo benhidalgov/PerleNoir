@@ -3,7 +3,7 @@ import AtmosphereParticles from './AtmosphereParticles';
 import './Entrance.css';
 
 /**
- * Clean & Delicate Spider Web
+ * Clean & Luminous Spider Web
  */
 const SpiderWeb = () => {
     const spokes = 14;
@@ -30,7 +30,7 @@ const SpiderWeb = () => {
                         y2={y2}
                         className="spider-spoke"
                         initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 0.6 }}
+                        animate={{ pathLength: 1, opacity: 0.85 }}
                         transition={{ duration: 1.6, delay: i * 0.04, ease: "easeOut" }}
                     />
                 );
@@ -64,7 +64,7 @@ const SpiderWeb = () => {
                         d={d}
                         className="spider-thread"
                         initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 0.45 }}
+                        animate={{ pathLength: 1, opacity: 0.78 }}
                         transition={{
                             duration: 1.6,
                             delay: 0.25 + ringIndex * 0.12,
@@ -89,7 +89,7 @@ export default function Entrance() {
             {/* Background Ethereal Particles */}
             <AtmosphereParticles count={24} interactive={false} />
 
-            {/* Clean Spider Web */}
+            {/* Luminous Spider Web */}
             <SpiderWeb />
 
             <div className="entrance__content">
