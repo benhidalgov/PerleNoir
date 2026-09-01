@@ -1,5 +1,7 @@
 import './Footer.css';
 
+const INSTAGRAM_URL = "https://www.instagram.com/perlenoire.design?igsi=MXd5bXBmcWlzc2Zneg==";
+
 export default function Footer() {
     const year = new Date().getFullYear();
 
@@ -14,9 +16,30 @@ export default function Footer() {
                 <div className="footer__divider" />
 
                 <div className="footer__socials">
-                    <a href="#" className="footer__social-link">Instagram</a>
-                    <a href="#" className="footer__social-link">Pinterest</a>
-                    <a href="#" className="footer__social-link">Behance</a>
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer__social-link"
+                    >
+                        Instagram
+                    </a>
+                    <a
+                        href="https://pinterest.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer__social-link"
+                    >
+                        Pinterest
+                    </a>
+                    <a
+                        href="https://behance.net"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer__social-link"
+                    >
+                        Behance
+                    </a>
                 </div>
 
                 <p className="footer__copy">

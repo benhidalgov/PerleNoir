@@ -1,5 +1,5 @@
 /* ==========================================
-   Lace Divider — Decorative Section Separator
+   Lace Divider — Fine Gothic Lace Separator
    ========================================== */
 
 .lace-divider {
@@ -8,74 +8,64 @@
     line-height: 0;
     position: relative;
     z-index: 2;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity var(--transition-normal);
 }
 
-/* === Dark variant (burgundy/black lace on light bg) === */
-.lace-divider--dark {
-    color: var(--color-burgundy);
+.lace-divider__svg {
+    display: block;
+    width: 100%;
+    height: 44px;
 }
 
-.lace-divider--dark svg {
-    fill: var(--color-burgundy);
+.lace-pattern__svg {
+    display: block;
+    width: 100%;
+    height: 56px;
 }
 
-/* === Light variant (offwhite lace on dark bg) === */
+/* === Color Variants === */
 .lace-divider--light {
     color: var(--color-offwhite);
+    opacity: 0.75;
 }
 
-.lace-divider--light svg {
-    fill: var(--color-offwhite);
+.lace-divider--dark {
+    color: var(--color-burgundy-light);
+    opacity: 0.85;
 }
 
-/* === Red accent variant === */
 .lace-divider--red {
     color: var(--color-red);
+    opacity: 0.8;
 }
 
-.lace-divider--red svg {
-    fill: var(--color-red);
+.lace-divider--gold {
+    color: var(--color-gold-light);
+    opacity: 0.8;
 }
 
 /* === Light Theme Overrides === */
 [data-theme="light"] .lace-divider--light,
 [data-theme="light"] .lace-divider--dark {
     color: var(--color-burgundy-dark);
+    opacity: 0.6;
 }
 
-[data-theme="light"] .lace-divider--light svg,
-[data-theme="light"] .lace-divider--dark svg {
-    fill: none;
+[data-theme="light"] .lace-divider--red {
+    color: var(--color-red);
+    opacity: 0.75;
 }
 
-[data-theme="light"] .lace-divider--light svg path,
-[data-theme="light"] .lace-divider--dark svg path {
-    fill: none;
-    stroke: var(--color-burgundy-dark);
-    stroke-width: 1.5;
-    opacity: 0.5;
+[data-theme="light"] .lace-divider--gold {
+    color: var(--color-red-dark);
+    opacity: 0.7;
 }
-
-[data-theme="light"] .lace-divider--light svg circle,
-[data-theme="light"] .lace-divider--dark svg circle {
-    fill: var(--color-burgundy-dark);
-    opacity: 0.4;
-}
-
-[data-theme="light"] .lace-divider {
-    opacity: 1;
-}
-
 
 /* Flip for bottom of sections */
 .lace-divider--flip {
     transform: rotate(180deg);
-}
-
-.lace-divider svg {
-    display: block;
-    width: 100%;
-    height: auto;
 }
 
 /* ==========================================
@@ -86,7 +76,7 @@
     position: absolute;
     width: 80px;
     height: 80px;
-    opacity: 0.15;
+    opacity: 0.25;
     pointer-events: none;
 }
 
@@ -129,18 +119,12 @@
 .ornament-divider__line {
     width: 60px;
     height: 1px;
-    background: linear-gradient(90deg,
-            transparent,
-            var(--color-red-dark),
-            transparent);
-}
-
-.ornament-divider__dot {
-    width: 6px;
-    height: 6px;
-    background-color: var(--color-red);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(139, 30, 30, 0.3);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-red-dark),
+        transparent
+    );
 }
 
 /* ==========================================
@@ -149,12 +133,14 @@
 
 .red-stripe {
     width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg,
-            transparent 0%,
-            var(--color-red-dark) 20%,
-            var(--color-red) 50%,
-            var(--color-red-dark) 80%,
-            transparent 100%);
-    opacity: 0.7;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(139, 30, 30, 0.4) 20%,
+        var(--color-red) 50%,
+        rgba(139, 30, 30, 0.4) 80%,
+        transparent 100%
+    );
+    opacity: 0.85;
 }

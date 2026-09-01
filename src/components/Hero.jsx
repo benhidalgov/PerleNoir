@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion';
+import AtmosphereParticles from './AtmosphereParticles';
 import './Hero.css';
 
 export default function Hero() {
     return (
         <section id="inicio" className="hero">
+            <AtmosphereParticles count={38} />
+
             <div className="hero__content">
                 <motion.div
                     className="hero__logo-container"

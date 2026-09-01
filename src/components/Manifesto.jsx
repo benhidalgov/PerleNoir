@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import AtmosphereParticles from './AtmosphereParticles';
 import './Manifesto.css';
 
 const manifestoLines = [
@@ -41,6 +42,8 @@ const lineVariants = {
 export default function Manifesto() {
     return (
         <section className="manifesto">
+            <AtmosphereParticles count={24} interactive={false} />
+
             <div className="manifesto__container">
                 <motion.div
                     className="manifesto__ornament"

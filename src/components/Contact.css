@@ -118,6 +118,22 @@
     font-family: var(--font-heading);
     font-size: 1rem;
     color: var(--color-offwhite);
+    transition: color var(--transition-fast);
+}
+
+.contact__item--link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contact__item--link:hover .contact__icon {
+    transform: scale(1.1);
+    background-color: var(--color-red);
+    box-shadow: 0 4px 20px rgba(139, 30, 30, 0.4);
+}
+
+.contact__item--link:hover .contact__value {
+    color: var(--color-gold-light);
 }
 
 /* CTA */
