@@ -8,7 +8,7 @@ const collections = getCollections();
 const isFeatured = collections.length <= 2;
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
@@ -26,10 +26,10 @@ export default function Projects() {
       <div className="section__container">
         <motion.h2
           className="section__title"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-20px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           Colecciones
         </motion.h2>
@@ -39,7 +39,7 @@ export default function Projects() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         >
           Donde lo oculto se viste de belleza y la moda se convierte en libertad
         </motion.p>
@@ -52,8 +52,9 @@ export default function Projects() {
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-50px' }}
+              viewport={{ once: true, margin: '-20px' }}
               whileHover={{ y: -6 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className={isFeatured ? 'projects__featured-wrapper' : ''}
             >
               <Link

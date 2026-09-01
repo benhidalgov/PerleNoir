@@ -18,10 +18,17 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 40);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -40,7 +47,6 @@ export default function Navbar() {
     } else {
       // On other pages: navigate home, then scroll after render
       navigate('/' + href);
-      // Small delay to allow the homepage to render before scrolling
       setTimeout(() => {
         const el = document.querySelector(href);
         if (el) {

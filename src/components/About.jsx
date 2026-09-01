@@ -20,13 +20,13 @@ const sections = [
 ];
 
 const blockVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { opacity: 0, y: 20 },
     visible: (i) => ({
         opacity: 1,
         y: 0,
         transition: {
-            delay: i * 0.15,
-            duration: 0.7,
+            delay: i * 0.1,
+            duration: 0.6,
             ease: [0.16, 1, 0.3, 1],
         },
     }),
@@ -39,10 +39,10 @@ export default function About() {
                 <div className="about__content">
                     <motion.div
                         className="about__image-wrapper"
-                        initial={{ opacity: 0, x: -40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-20px' }}
+                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     >
                         <div className="about__image-placeholder">
                             <svg
@@ -61,10 +61,10 @@ export default function About() {
 
                     <motion.div
                         className="about__text"
-                        initial={{ opacity: 0, x: 40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-20px' }}
+                        transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     >
                         <h2 className="about__heading">Nuestra Esencia</h2>
                         <div className="about__gold-line" />
@@ -78,7 +78,7 @@ export default function About() {
                                     variants={blockVariants}
                                     initial="hidden"
                                     whileInView="visible"
-                                    viewport={{ once: true, margin: '-30px' }}
+                                    viewport={{ once: true, margin: '-20px' }}
                                 >
                                     <h3 className="about__block-title">{section.title}</h3>
                                     <p className="about__paragraph">{section.text}</p>
@@ -91,7 +91,7 @@ export default function About() {
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
-                            transition={{ delay: 0.5, duration: 0.8 }}
+                            transition={{ delay: 0.4, duration: 0.7 }}
                         >
                             Más que vestir, Perle Noire invita a habitar la propia identidad,
                             a convertir lo oculto en arte y la vulnerabilidad en poder.

@@ -9,7 +9,8 @@ export default function CustomCursor() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
+  // Ultra-responsive, zero-lag spring physics for 120Hz/144Hz buttery tracking
+  const springConfig = { damping: 32, stiffness: 650, mass: 0.15 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
 
@@ -21,12 +22,14 @@ export default function CustomCursor() {
     };
 
     const handleMouseOver = (e) => {
+      const target = e.target;
+      if (!target) return;
       if (
-        e.target.tagName.toLowerCase() === 'a' ||
-        e.target.tagName.toLowerCase() === 'button' ||
-        e.target.closest('a') ||
-        e.target.closest('button') ||
-        e.target.classList.contains('clickable')
+        target.tagName === 'A' ||
+        target.tagName === 'BUTTON' ||
+        target.closest('a') ||
+        target.closest('button') ||
+        target.classList?.contains('clickable')
       ) {
         setIsHovering(true);
       } else {
@@ -36,14 +39,14 @@ export default function CustomCursor() {
 
     const handleMouseLeave = () => {
       setIsVisible(false);
-    }
+    };
 
     const handleMouseEnter = () => {
       setIsVisible(true);
-    }
+    };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
@@ -57,7 +60,7 @@ export default function CustomCursor() {
 
   // Disable custom cursor on touch devices where hover is not supported
   if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
-      return null;
+    return null;
   }
 
   return (
@@ -69,9 +72,9 @@ export default function CustomCursor() {
         opacity: isVisible ? 1 : 0,
       }}
       animate={{
-        scale: isHovering ? 1.05 : 1
+        scale: isHovering ? 1.08 : 1,
       }}
-      transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+      transition={{ type: 'spring', damping: 25, stiffness: 400 }}
     >
       <svg viewBox="0 0 40 40" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -85,52 +88,51 @@ export default function CustomCursor() {
 
         {/* Glow behind the heart (visible on hover) */}
         <motion.circle 
-            cx="20" cy="20" r="16" 
-            fill="var(--color-red)" 
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: isHovering ? 0.3 : 0, scale: isHovering ? 1.2 : 0.5 }}
-            transition={{ duration: 0.4 }}
-            style={{ filter: 'blur(8px)' }}
+          cx="20" cy="20" r="16" 
+          fill="var(--color-red)" 
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: isHovering ? 0.35 : 0, scale: isHovering ? 1.2 : 0.5 }}
+          transition={{ duration: 0.3 }}
+          style={{ filter: 'blur(8px)' }}
         />
 
         {/* Entwined thorn vines composing the heart shape */}
         <path 
-            d="M 20,36 C 20,36 6,24 6,12 C 6,6 13,6 20,12 C 27,6 34,6 34,12 C 34,24 20,36 20,36 Z" 
-            fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
+          d="M 20,36 C 20,36 6,24 6,12 C 6,6 13,6 20,12 C 27,6 34,6 34,12 C 34,24 20,36 20,36 Z" 
+          fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
         />
         <path 
-            d="M 20,34 C 20,34 8,24 8,13 C 8,8 14,8 20,12 C 26,8 32,8 32,13 C 32,24 20,34 20,34 Z" 
-            fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeDasharray="3 2" 
+          d="M 20,34 C 20,34 8,24 8,13 C 8,8 14,8 20,12 C 26,8 32,8 32,13 C 32,24 20,34 20,34 Z" 
+          fill="none" stroke="currentColor" strokeWidth="0.75" strokeLinecap="round" strokeDasharray="3 2" 
         />
         <path 
-            d="M 20,38 C 20,38 4,24 4,11 C 4,4 12,4 20,12 C 28,4 36,4 36,11 C 36,24 20,38 20,38 Z" 
-            fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" 
+          d="M 20,38 C 20,38 4,24 4,11 C 4,4 12,4 20,12 C 28,4 36,4 36,11 C 36,24 20,38 20,38 Z" 
+          fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" 
         />
 
         {/* Thorns (Espinas) sticking out */}
         <g stroke="currentColor" strokeWidth="1" strokeLinecap="round">
-            {/* Left side */}
-            <path d="M 12,8 L 8,4 L 13,9" />
-            <path d="M 6,15 L 2,14 L 7,17" />
-            <path d="M 9,23 L 5,26 L 11,25" />
-            <path d="M 15,30 L 11,34 L 16,31" />
-            {/* Right side */}
-            <path d="M 28,8 L 32,4 L 27,9" />
-            <path d="M 34,15 L 38,14 L 33,17" />
-            <path d="M 31,23 L 35,26 L 29,25" />
-            <path d="M 25,30 L 29,34 L 24,31" />
+          {/* Left side */}
+          <path d="M 12,8 L 8,4 L 13,9" />
+          <path d="M 6,15 L 2,14 L 7,17" />
+          <path d="M 9,23 L 5,26 L 11,25" />
+          <path d="M 15,30 L 11,34 L 16,31" />
+          {/* Right side */}
+          <path d="M 28,8 L 32,4 L 27,9" />
+          <path d="M 34,15 L 38,14 L 33,17" />
+          <path d="M 31,23 L 35,26 L 29,25" />
+          <path d="M 25,30 L 29,34 L 24,31" />
         </g>
 
         {/* The Black Pearl swinging from the top intersection */}
         <motion.g 
-            animate={isHovering ? { rotate: [0, 12, -10, 8, -6, 0] } : { rotate: 0 }}
-            transition={isHovering ? { repeat: Infinity, duration: 2.5, ease: "easeInOut" } : { duration: 0.5 }}
-            style={{ originX: '20px', originY: '12px' }}
+          animate={isHovering ? { rotate: [0, 14, -12, 10, -6, 0] } : { rotate: 0 }}
+          transition={isHovering ? { repeat: Infinity, duration: 2.2, ease: "easeInOut" } : { duration: 0.4 }}
+          style={{ originX: '20px', originY: '12px' }}
         >
-            <line x1="20" y1="12" x2="20" y2="19" stroke="currentColor" strokeWidth="0.8" />
-            <circle cx="20" cy="21.5" r="2.5" fill="url(#pearlGrad)" />
+          <line x1="20" y1="12" x2="20" y2="19" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="20" cy="21.5" r="2.5" fill="url(#pearlGrad)" />
         </motion.g>
-
       </svg>
     </motion.div>
   );

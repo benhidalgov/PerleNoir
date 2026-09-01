@@ -86,6 +86,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -96,6 +97,13 @@ body {
   overflow-x: hidden;
   transition: background-color var(--transition-normal), color var(--transition-normal);
   cursor: none; /* Custom cursor */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* GPU Hardware Acceleration & Smooth Rendering */
+img, svg, canvas, .project-card, .about__image-wrapper, .hero__logo-container {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 a, button, [role="button"] {
