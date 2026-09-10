@@ -26,12 +26,11 @@
   /* Brand Colors */
   --color-burgundy: #2A0D10;
   --color-offwhite: #F7F5F6;
-  --color-black: #0A0C0C;
+  --color-black: #150B0E;
 
   /* Extended Palette */
   --color-burgundy-light: #3d1a1e;
   --color-burgundy-dark: #1a0709;
-  --color-cream: #f0ebe8;
   --color-gold: #c9a96e;
   --color-gold-light: #d4bc8e;
 
@@ -39,6 +38,19 @@
   --color-red: #8B1E1E;
   --color-red-warm: #a52a2a;
   --color-red-dark: #6b1515;
+
+  /* RGB Triplets — single source of truth for alpha compositing:
+     use as rgba(var(--color-red-rgb), 0.4) */
+  --color-burgundy-rgb: 42, 13, 16;
+  --color-offwhite-rgb: 247, 245, 246;
+  --color-black-rgb: 21, 11, 14;
+  --color-burgundy-light-rgb: 61, 26, 30;
+  --color-burgundy-dark-rgb: 26, 7, 9;
+  --color-gold-rgb: 201, 169, 110;
+  --color-gold-light-rgb: 212, 188, 142;
+  --color-red-rgb: 139, 30, 30;
+  --color-red-warm-rgb: 165, 42, 42;
+  --color-red-dark-rgb: 107, 21, 21;
 
   /* Typography */
   --font-heading: 'Bilment', 'Playfair Display', Georgia, serif;
@@ -71,6 +83,13 @@
   --color-burgundy-dark: #f5f0ed; /* Soft tone */
   --color-gold-light: #8B1E1E; /* Darker accent for subtitle */
   --color-gold: #b38947; /* Antique gold lace */
+
+  --color-black-rgb: 250, 248, 246;
+  --color-offwhite-rgb: 26, 7, 9;
+  --color-burgundy-rgb: 250, 248, 246;
+  --color-burgundy-dark-rgb: 245, 240, 237;
+  --color-gold-light-rgb: 139, 30, 30;
+  --color-gold-rgb: 179, 137, 71;
 }
 
 /* Reset & Base */

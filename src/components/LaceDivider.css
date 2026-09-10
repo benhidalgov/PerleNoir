@@ -108,7 +108,7 @@
         var(--color-red),
         transparent
     );
-    opacity: 0.85;
+    opacity: 0.7;
 }
 
 .gradual-lace-valance__amulet {
@@ -118,9 +118,15 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #2A0D10 0%, #1a0709 70%, #0A0C0C 100%);
-    border: 1.5px solid var(--color-gold);
-    box-shadow: 0 0 12px rgba(201, 169, 110, 0.45), 0 0 18px rgba(139, 30, 30, 0.35);
+    /* Halo difuminado que se funde con el fondo */
+    background: radial-gradient(circle at 50% 50%,
+        rgba(var(--color-gold-rgb), 0.22) 0%,
+        rgba(var(--color-red-rgb), 0.09) 45%,
+        transparent 72%);
+    border: 1px solid rgba(var(--color-gold-rgb), 0.4);
+    box-shadow:
+        0 0 14px rgba(var(--color-gold-rgb), 0.22),
+        0 0 26px rgba(var(--color-red-rgb), 0.16);
     margin: 2px 0;
 }
 
@@ -128,7 +134,7 @@
     font-size: 0.65rem;
     color: var(--color-gold);
     line-height: 1;
-    text-shadow: 0 0 6px var(--color-gold);
+    text-shadow: 0 0 8px rgba(var(--color-gold-rgb), 0.7);
 }
 
 .gradual-lace-valance__svg {
@@ -141,7 +147,7 @@
 .gradual-lace-valance--gold {
     color: var(--color-gold);
     opacity: 0.85;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 0 10px rgba(var(--color-gold-rgb), 0.15));
 }
 
 .gradual-lace-valance--light {
@@ -156,20 +162,23 @@
 
 /* Light Mode Overrides */
 [data-theme="light"] .gradual-lace-valance--gold {
-    color: #b38947;
+    color: var(--color-gold);
     opacity: 0.88;
-    filter: drop-shadow(0 1px 4px rgba(139, 30, 30, 0.12));
+    filter: drop-shadow(0 1px 4px rgba(var(--color-red-rgb), 0.12));
 }
 
 [data-theme="light"] .gradual-lace-valance__amulet {
-    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f7f2ed 100%);
-    border: 1.5px solid #8B1E1E;
-    box-shadow: 0 0 10px rgba(139, 30, 30, 0.18);
+    background: radial-gradient(circle at 50% 50%,
+        rgba(var(--color-red-rgb), 0.1) 0%,
+        rgba(var(--color-red-rgb), 0.04) 45%,
+        transparent 72%);
+    border: 1px solid rgba(var(--color-red-rgb), 0.28);
+    box-shadow: 0 0 14px rgba(var(--color-red-rgb), 0.12);
 }
 
 [data-theme="light"] .gradual-lace-valance__symbol {
-    color: #8B1E1E;
-    text-shadow: 0 0 4px rgba(139, 30, 30, 0.3);
+    color: var(--color-red);
+    text-shadow: 0 0 6px rgba(var(--color-red-rgb), 0.25);
 }
 
 .gradual-lace-valance--flip {
@@ -245,9 +254,9 @@
     background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(139, 30, 30, 0.4) 20%,
+        rgba(var(--color-red-rgb), 0.4) 20%,
         var(--color-red) 50%,
-        rgba(139, 30, 30, 0.4) 80%,
+        rgba(var(--color-red-rgb), 0.4) 80%,
         transparent 100%
     );
     opacity: 0.85;

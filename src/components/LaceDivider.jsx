@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import './LaceDivider.css';
 
 /**
@@ -364,6 +364,28 @@ export function GradualLaceValance({
 }) {
     const uniqueId = useId().replace(/:/g, '');
     const patternId = `gradual-lace-valance-${uniqueId}`;
+    const svgRef = useRef(null);
+    const patternRef = useRef(null);
+
+    // Center the repeating 60px tile so a V-apex lands on the container's horizontal center
+    useLayoutEffect(() => {
+        const svg = svgRef.current;
+        const pattern = patternRef.current;
+        if (!svg || !pattern) return;
+
+        const apply = () => {
+            const width = svg.getBoundingClientRect().width;
+            const tile = 60;
+            const apex = 30;
+            const offset = (((width / 2 - apex) % tile) + tile) % tile;
+            pattern.setAttribute('patternTransform', `translate(${offset} 0)`);
+        };
+
+        apply();
+        const observer = new ResizeObserver(apply);
+        observer.observe(svg);
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <div
@@ -382,6 +404,7 @@ export function GradualLaceValance({
             )}
             
             <svg
+                ref={svgRef}
                 className="gradual-lace-valance__svg"
                 width="100%"
                 height="54"
@@ -389,10 +412,12 @@ export function GradualLaceValance({
             >
                 <defs>
                     <pattern
+                        ref={patternRef}
                         id={patternId}
                         width="60"
                         height="54"
                         patternUnits="userSpaceOnUse"
+                        patternTransform="translate(0 0)"
                     >
                         {/* 1. Pasacintas superior / Running top ribbon */}
                         <line x1="0" y1="1" x2="60" y2="1" stroke="currentColor" strokeWidth="0.75" opacity="0.45" />

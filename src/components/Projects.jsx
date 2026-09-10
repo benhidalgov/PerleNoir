@@ -72,7 +72,7 @@ export default function Projects() {
                   <div
                     className="project-card__image"
                     style={{
-                      background: `linear-gradient(${135 + i * 20}deg, #1a0709 0%, #2A0D10 ${40 + i * 10}%, #3d1a1e 100%)`,
+                      background: `linear-gradient(${135 + i * 20}deg, var(--color-burgundy-dark) 0%, var(--color-burgundy) ${40 + i * 10}%, var(--color-burgundy-light) 100%)`,
                     }}
                   />
                 )}

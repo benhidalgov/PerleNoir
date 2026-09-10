@@ -3,7 +3,7 @@
    ========================================== */
 
 .manifesto {
-    background: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 70%, var(--color-burgundy-dark) 100%);
+    background: linear-gradient(180deg, var(--color-black) 0%, var(--color-burgundy-dark) 55%, var(--color-burgundy-dark) 100%);
     position: relative;
     overflow: hidden;
     padding: var(--space-2xl) var(--space-md);
@@ -18,13 +18,13 @@
         repeating-linear-gradient(45deg,
             transparent,
             transparent 30px,
-            rgba(139, 30, 30, 0.03) 30px,
-            rgba(139, 30, 30, 0.03) 31px),
+            rgba(var(--color-red-rgb), 0.03) 30px,
+            rgba(var(--color-red-rgb), 0.03) 31px),
         repeating-linear-gradient(-45deg,
             transparent,
             transparent 30px,
-            rgba(139, 30, 30, 0.03) 30px,
-            rgba(139, 30, 30, 0.03) 31px);
+            rgba(var(--color-red-rgb), 0.03) 30px,
+            rgba(var(--color-red-rgb), 0.03) 31px);
     pointer-events: none;
 }
 
@@ -34,8 +34,8 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 30% 50%, rgba(139, 30, 30, 0.1) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 50%, rgba(42, 13, 16, 0.15) 0%, transparent 50%);
+        radial-gradient(ellipse at 30% 50%, rgba(var(--color-red-rgb), 0.1) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(var(--color-burgundy-rgb), 0.15) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -45,8 +45,8 @@
 
 [data-theme="light"] .manifesto::after {
     background:
-        radial-gradient(ellipse at 30% 50%, rgba(139, 30, 30, 0.04) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 50%, rgba(139, 30, 30, 0.02) 0%, transparent 50%);
+        radial-gradient(ellipse at 30% 50%, rgba(var(--color-red-rgb), 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(var(--color-red-rgb), 0.02) 0%, transparent 50%);
 }
 
 
@@ -78,7 +78,7 @@
     height: 8px;
     background-color: var(--color-red);
     transform: rotate(45deg);
-    box-shadow: 0 0 10px rgba(139, 30, 30, 0.5);
+    box-shadow: 0 0 10px rgba(var(--color-red-rgb), 0.5);
 }
 
 /* Quote blocks */
@@ -113,14 +113,14 @@
 
 .manifesto__line {
     font-size: clamp(1rem, 2vw, 1.2rem);
-    color: rgba(247, 245, 246, 0.7);
+    color: rgba(var(--color-offwhite-rgb), 0.7);
     font-weight: 300;
     line-height: 1.8;
     letter-spacing: 0.02em;
 }
 
 [data-theme="light"] .manifesto__line {
-    color: rgba(26, 7, 9, 0.7);
+    color: rgba(var(--color-offwhite-rgb), 0.7);
 }
 
 
@@ -139,7 +139,7 @@
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.3em;
-    color: rgba(139, 30, 30, 0.6);
+    color: rgba(var(--color-red-rgb), 0.6);
     margin-top: var(--space-lg);
 }
 

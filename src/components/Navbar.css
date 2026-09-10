@@ -18,16 +18,16 @@
 }
 
 .navbar--scrolled {
-    background-color: rgba(10, 12, 12, 0.95);
+    background-color: rgba(var(--color-black-rgb), 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 1px 20px rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(139, 30, 30, 0.2);
+    border-bottom: 1px solid rgba(var(--color-red-rgb), 0.2);
 }
 
 [data-theme="light"] .navbar--scrolled {
-    background-color: rgba(245, 240, 237, 0.95);
-    box-shadow: 0 1px 20px rgba(139, 30, 30, 0.1);
+    background-color: rgba(var(--color-burgundy-dark-rgb), 0.95);
+    box-shadow: 0 1px 20px rgba(var(--color-red-rgb), 0.1);
 }
 
 .navbar__inner {
@@ -50,12 +50,12 @@
     width: 36px;
     height: 36px;
     object-fit: contain;
-    filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.3));
+    filter: drop-shadow(0 0 6px rgba(var(--color-gold-rgb), 0.3));
     transition: filter var(--transition-normal);
 }
 
 [data-theme="light"] .navbar__logo {
-    filter: invert(0.92) drop-shadow(0 0 4px rgba(139, 30, 30, 0.2));
+    filter: invert(0.92) drop-shadow(0 0 4px rgba(var(--color-red-rgb), 0.2));
 }
 
 .navbar__name {
@@ -159,7 +159,7 @@
     }
 
     [data-theme="light"] .navbar__mobile-menu {
-        background-color: rgba(245, 240, 237, 0.98);
+        background-color: rgba(var(--color-burgundy-dark-rgb), 0.98);
     }
 
 

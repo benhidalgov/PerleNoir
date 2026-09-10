@@ -27,11 +27,11 @@
   inset: 0;
   background: linear-gradient(
     110deg,
-    rgba(42, 13, 16, 0.3) 0%,
-    rgba(42, 13, 16, 0.1) 40%,
-    rgba(139, 30, 30, 0.08) 50%,
-    rgba(42, 13, 16, 0.1) 60%,
-    rgba(42, 13, 16, 0.3) 100%
+    rgba(var(--color-burgundy-rgb), 0.3) 0%,
+    rgba(var(--color-burgundy-rgb), 0.1) 40%,
+    rgba(var(--color-red-rgb), 0.08) 50%,
+    rgba(var(--color-burgundy-rgb), 0.1) 60%,
+    rgba(var(--color-burgundy-rgb), 0.3) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;

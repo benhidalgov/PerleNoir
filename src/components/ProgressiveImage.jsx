@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import './ProgressiveImage.css';
 
 /**
@@ -14,17 +14,12 @@ export default function ProgressiveImage({
   ...props
 }) {
   const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef(null);
+  const [prevSrc, setPrevSrc] = useState(src);
 
-  useEffect(() => {
-    // Reset loaded state when src changes
+  if (prevSrc !== src) {
+    setPrevSrc(src);
     setLoaded(false);
-
-    // Check if image is already cached
-    if (imgRef.current && imgRef.current.complete) {
-      setLoaded(true);
-    }
-  }, [src]);
+  }
 
   return (
     <div className={`progressive-image ${className}`} style={style}>
@@ -45,7 +40,6 @@ export default function ProgressiveImage({
 
       {/* Full image */}
       <img
-        ref={imgRef}
         src={src}
         alt={alt}
         className={`progressive-image__full ${loaded ? 'progressive-image__full--loaded' : ''}`}

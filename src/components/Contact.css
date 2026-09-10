@@ -3,7 +3,7 @@
    ========================================== */
 
 .contact {
-    background: linear-gradient(180deg, var(--color-burgundy) 0%, var(--color-burgundy) 75%, var(--color-black) 100%);
+    background: linear-gradient(180deg, var(--color-burgundy) 0%, var(--color-burgundy) 40%, var(--color-burgundy-dark) 80%, var(--color-black) 100%);
     position: relative;
     overflow: hidden;
 }
@@ -17,13 +17,13 @@
         repeating-linear-gradient(45deg,
             transparent,
             transparent 30px,
-            rgba(247, 245, 246, 0.015) 30px,
-            rgba(247, 245, 246, 0.015) 31px),
+            rgba(var(--color-offwhite-rgb), 0.015) 30px,
+            rgba(var(--color-offwhite-rgb), 0.015) 31px),
         repeating-linear-gradient(-45deg,
             transparent,
             transparent 30px,
-            rgba(247, 245, 246, 0.015) 30px,
-            rgba(247, 245, 246, 0.015) 31px);
+            rgba(var(--color-offwhite-rgb), 0.015) 30px,
+            rgba(var(--color-offwhite-rgb), 0.015) 31px);
     pointer-events: none;
 }
 
@@ -33,7 +33,7 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.12) 0%, transparent 60%);
+        radial-gradient(ellipse at 50% 50%, rgba(var(--color-red-rgb), 0.12) 0%, transparent 60%);
     pointer-events: none;
 }
 
@@ -43,7 +43,7 @@
 
 [data-theme="light"] .contact::after {
     background:
-        radial-gradient(ellipse at 50% 50%, rgba(139, 30, 30, 0.04) 0%, transparent 60%);
+        radial-gradient(ellipse at 50% 50%, rgba(var(--color-red-rgb), 0.04) 0%, transparent 60%);
 }
 
 
@@ -58,10 +58,6 @@
 
 .contact .section__subtitle {
     color: var(--color-gold-light);
-}
-
-.contact .divider {
-    background-color: var(--color-red);
 }
 
 .contact__content {
@@ -91,8 +87,8 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background-color: rgba(139, 30, 30, 0.4);
-    border: 1px solid rgba(139, 30, 30, 0.5);
+    background-color: rgba(var(--color-red-rgb), 0.4);
+    border: 1px solid rgba(var(--color-red-rgb), 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -107,7 +103,7 @@
 .contact__icon:hover {
     transform: scale(1.1);
     background-color: var(--color-red);
-    box-shadow: 0 4px 20px rgba(139, 30, 30, 0.4);
+    box-shadow: 0 4px 20px rgba(var(--color-red-rgb), 0.4);
 }
 
 .contact__label {
@@ -133,7 +129,7 @@
 .contact__item--link:hover .contact__icon {
     transform: scale(1.1);
     background-color: var(--color-red);
-    box-shadow: 0 4px 20px rgba(139, 30, 30, 0.4);
+    box-shadow: 0 4px 20px rgba(var(--color-red-rgb), 0.4);
 }
 
 .contact__item--link:hover .contact__value {
@@ -150,14 +146,14 @@
 
 .contact__cta-text {
     font-size: 0.95rem;
-    color: rgba(247, 245, 246, 0.6);
+    color: rgba(var(--color-offwhite-rgb), 0.6);
     font-weight: 300;
     text-align: center;
     max-width: 500px;
 }
 
 [data-theme="light"] .contact__cta-text {
-    color: rgba(26, 7, 9, 0.7);
+    color: rgba(var(--color-offwhite-rgb), 0.7);
 }
 
 
@@ -173,7 +169,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     border-radius: 4px;
-    border: 1px solid rgba(139, 30, 30, 0.5);
+    border: 1px solid rgba(var(--color-red-rgb), 0.5);
     transition: background var(--transition-fast),
         transform var(--transition-fast),
         box-shadow var(--transition-fast);
@@ -182,7 +178,7 @@
 .contact__button:hover {
     background: linear-gradient(135deg, var(--color-red-warm) 0%, var(--color-red) 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(139, 30, 30, 0.4);
+    box-shadow: 0 8px 30px rgba(var(--color-red-rgb), 0.4);
 }
 
 /* Social Links */
@@ -196,11 +192,11 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1px solid rgba(247, 245, 246, 0.2);
+    border: 1px solid rgba(var(--color-offwhite-rgb), 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(247, 245, 246, 0.6);
+    color: rgba(var(--color-offwhite-rgb), 0.6);
     font-size: 1.1rem;
     transition: background-color var(--transition-fast),
         color var(--transition-fast),
@@ -209,8 +205,8 @@
 }
 
 [data-theme="light"] .contact__social-link {
-    border-color: rgba(139, 30, 30, 0.25);
-    color: rgba(26, 7, 9, 0.7);
+    border-color: rgba(var(--color-red-rgb), 0.25);
+    color: rgba(var(--color-offwhite-rgb), 0.7);
     background-color: rgba(255, 255, 255, 0.6);
 }
 
@@ -218,18 +214,18 @@
     background: rgba(255, 255, 255, 0.6);
     padding: 20px 24px;
     border-radius: 8px;
-    border: 1px solid rgba(139, 30, 30, 0.18);
-    box-shadow: 0 4px 18px rgba(139, 30, 30, 0.05);
+    border: 1px solid rgba(var(--color-red-rgb), 0.18);
+    box-shadow: 0 4px 18px rgba(var(--color-red-rgb), 0.05);
 }
 
 [data-theme="light"] .contact__icon {
-    background-color: rgba(139, 30, 30, 0.1);
-    border-color: rgba(139, 30, 30, 0.3);
-    color: #8B1E1E;
+    background-color: rgba(var(--color-red-rgb), 0.1);
+    border-color: rgba(var(--color-red-rgb), 0.3);
+    color: var(--color-red);
 }
 
 [data-theme="light"] .contact__value {
-    color: #1a0709;
+    color: var(--color-offwhite);
 }
 
 
@@ -238,7 +234,7 @@
     border-color: var(--color-red);
     color: var(--color-offwhite);
     transform: translateY(-3px);
-    box-shadow: 0 4px 15px rgba(139, 30, 30, 0.3);
+    box-shadow: 0 4px 15px rgba(var(--color-red-rgb), 0.3);
 }
 
 @media (max-width: 600px) {
