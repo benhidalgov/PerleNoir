@@ -12,6 +12,7 @@ Sitio web de portafolio para **Perle Noire**, una marca de diseño de vestuario.
 - Diseño responsive (mobile-first)
 - Vite para desarrollo rápido y builds optimizados
 - Doble tema: Umbral (oscuro) y Vigilia (claro)
+- Accesibilidad: foco visible por teclado y soporte `prefers-reduced-motion`
 
 ## Tech Stack
 
@@ -54,6 +55,7 @@ src/
 │   └── Footer.jsx       # Footer con brand y redes
 ├── pages/               # HomePage y CollectionDetail
 ├── data/collections.js  # Datos de colecciones
+├── lib/                 # motion.js (presets) y constants.js
 ├── App.jsx              # Componente principal
 └── index.css            # Design system y estilos globales
 ```
@@ -104,6 +106,18 @@ No usar emojis en el código ni en la interfaz. Los iconos se implementan como *
 - Contenedores: `max-width: var(--max-width)` (1200px) con `.section__container`
 - Espaciado: variables `--space-xs` a `--space-2xl`
 - Animaciones: curvas `--ease-out` / `--ease-in-out` y duraciones `--transition-fast/normal/slow`
+
+### Animaciones
+
+- Framer Motion se carga con `LazyMotion features={domAnimation}` y componentes `m.*` (config en `src/main.jsx`).
+- Reutiliza `EASE` y `stagger()` de `src/lib/motion.js`; no hardcodees `ease: [0.16, 1, 0.3, 1]`.
+- Respeta `prefers-reduced-motion`: `MotionConfig reducedMotion="user"` + media query en `index.css`.
+
+### Accesibilidad
+
+- Foco de teclado con `:focus-visible` (anillo rojo de la paleta).
+- Elementos interactivos con `aria-label` descriptivos.
+- Constantes compartidas (p. ej. `INSTAGRAM_URL`) en `src/lib/constants.js`.
 
 ## Build para Producción
 
