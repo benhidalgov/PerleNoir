@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
+import { EASE } from '../lib/motion';
+import { INSTAGRAM_URL } from '../lib/constants';
 import './Contact.css';
-
-const INSTAGRAM_URL = "https://www.instagram.com/perlenoire.design?igsi=MXd5bXBmcWlzc2Zneg==";
 
 const InstagramIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -29,32 +29,32 @@ export default function Contact() {
     return (
         <section id="contacto" className="contact section">
             <div className="section__container">
-                <motion.h2
+                <m.h2
                     className="section__title"
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-20px' }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.6, ease: EASE }}
                 >
                     Contacto
-                </motion.h2>
+                </m.h2>
                 <div className="divider" />
-                <motion.p
+                <m.p
                     className="section__subtitle"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
                 >
                     ¿Te atreves a mostrarte tal como eres?
-                </motion.p>
+                </m.p>
 
-                <motion.div
+                <m.div
                     className="contact__content"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-20px' }}
-                    transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
                 >
                     <div className="contact__info">
                         <a
@@ -90,14 +90,14 @@ export default function Contact() {
                             de transformar la oscuridad en belleza. Si buscas moda que sea
                             un manifiesto de lo profundamente personal, hablemos.
                         </p>
-                        <motion.a
+                        <m.a
                             href="mailto:Design.perlenoire@gmail.com"
                             className="contact__button"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
                         >
                             Escríbeme →
-                        </motion.a>
+                        </m.a>
                     </div>
 
                     <div className="contact__socials">
@@ -124,7 +124,7 @@ export default function Contact() {
                             </svg>
                         </a>
                     </div>
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

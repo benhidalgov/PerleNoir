@@ -144,6 +144,7 @@ h6 {
   font-weight: 400;
   line-height: 1.2;
   color: var(--color-offwhite);
+  text-wrap: balance;
 }
 
 a {
@@ -164,6 +165,16 @@ button {
   border: none;
   outline: none;
   background: none;
+}
+
+/* Focus states — custom ring for keyboard navigation only */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
 }
 
 ul {
@@ -192,6 +203,18 @@ ul {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-red-warm);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Section base */

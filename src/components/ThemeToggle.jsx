@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import './ThemeToggle.css';
 
 export default function ThemeToggle() {
@@ -40,7 +40,7 @@ export default function ThemeToggle() {
       aria-label="Alternar tema"
       title={theme === 'dark' ? 'Modo Vigilia (Claro)' : 'Modo Umbral (Oscuro)'}
     >
-      <motion.div
+      <m.div
         className="theme-toggle__icon"
         initial={false}
         animate={{ rotate: theme === 'light' ? 180 : 0 }}
@@ -65,7 +65,7 @@ export default function ThemeToggle() {
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         )}
-      </motion.div>
+      </m.div>
     </button>
   );
 }

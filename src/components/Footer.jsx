@@ -1,6 +1,5 @@
+import { INSTAGRAM_URL } from '../lib/constants';
 import './Footer.css';
-
-const INSTAGRAM_URL = "https://www.instagram.com/perlenoire.design?igsi=MXd5bXBmcWlzc2Zneg==";
 
 export default function Footer() {
     const year = new Date().getFullYear();

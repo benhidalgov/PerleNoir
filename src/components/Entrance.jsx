@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
+import { EASE } from '../lib/motion';
 import './Entrance.css';
 
 /**
@@ -23,7 +24,7 @@ const SpiderWeb = () => {
                 const x2 = 190 * Math.cos(angle);
                 const y2 = 190 * Math.sin(angle);
                 return (
-                    <motion.line
+                    <m.line
                         key={`spoke-${i}`}
                         x1="0"
                         y1="0"
@@ -60,7 +61,7 @@ const SpiderWeb = () => {
                 }
 
                 return (
-                    <motion.path
+                    <m.path
                         key={`ring-${ringIndex}`}
                         d={d}
                         className="spider-thread"
@@ -88,12 +89,12 @@ export default function Entrance({ onEnter }) {
     }, [onEnter]);
 
     return (
-        <motion.div
+        <m.div
             className="entrance"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1, ease: EASE }}
             onClick={() => onEnter?.()}
         >
             {/* Luminous Spider Web */}
@@ -101,39 +102,39 @@ export default function Entrance({ onEnter }) {
 
             {/* Centered Logo PNG Badge (Dead Center 50% 50%) */}
             <div className="entrance__centerpiece">
-                <motion.div
+                <m.div
                     className="entrance__logo-container"
                     initial={{ scale: 0.85, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
                 >
                     <img
                         src="/logo-icon.png"
                         alt="Perle Noire"
                         className="entrance__logo"
                     />
-                </motion.div>
+                </m.div>
             </div>
 
             {/* Brand Typography & Tagline directly below */}
             <div className="entrance__text-wrapper">
-                <motion.div
+                <m.div
                     className="entrance__divider"
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: 90, opacity: 1 }}
                     transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
                 />
 
-                <motion.h1
+                <m.h1
                     className="entrance__title"
                     initial={{ opacity: 0, y: 15, letterSpacing: '0.2em' }}
                     animate={{ opacity: 1, y: 0, letterSpacing: '0.4em' }}
-                    transition={{ duration: 1, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 1, delay: 1.2, ease: EASE }}
                 >
                     PERLE NOIRE
-                </motion.h1>
+                </m.h1>
 
-                <motion.div
+                <m.div
                     className="entrance__ornament-center"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
@@ -142,28 +143,28 @@ export default function Entrance({ onEnter }) {
                     <div className="entrance__ornament-line" />
                     <span className="entrance__ornament-symbol">✦</span>
                     <div className="entrance__ornament-line" />
-                </motion.div>
+                </m.div>
 
-                <motion.p
+                <m.p
                     className="entrance__tagline"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 1.7 }}
                 >
                     De la sombra nace nuestro brillo
-                </motion.p>
+                </m.p>
 
-                <motion.p
+                <m.p
                     className="entrance__sub"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8, delay: 2.1 }}
                 >
                     Moda Alternativa &amp; Alta Sensibilidad
-                </motion.p>
+                </m.p>
             </div>
 
-            <motion.button
+            <m.button
                 className="entrance__skip"
                 onClick={(e) => { e.stopPropagation(); onEnter?.(); }}
                 initial={{ opacity: 0 }}
@@ -171,7 +172,7 @@ export default function Entrance({ onEnter }) {
                 transition={{ duration: 0.8, delay: 2.4 }}
             >
                 Entrar →
-            </motion.button>
-        </motion.div>
+            </m.button>
+        </m.div>
     );
 }

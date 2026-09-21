@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import './Navbar.css';
 
 const navLinks = [
@@ -103,7 +103,7 @@ export default function Navbar() {
 
         <div className={`navbar__mobile-menu ${menuOpen ? 'navbar__mobile-menu--open' : ''}`}>
           {navLinks.map((link, i) => (
-            <motion.a
+            <m.a
               key={link.href}
               href={link.href}
               className="navbar__mobile-link"
@@ -113,7 +113,7 @@ export default function Navbar() {
               transition={{ delay: i * 0.1, duration: 0.4 }}
             >
               {link.label}
-            </motion.a>
+            </m.a>
           ))}
         </div>
       </div>

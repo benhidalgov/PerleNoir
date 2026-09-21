@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
+import { EASE, stagger } from '../lib/motion';
 import './About.css';
 
 const sections = [
@@ -19,30 +20,19 @@ const sections = [
     },
 ];
 
-const blockVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-            delay: i * 0.1,
-            duration: 0.6,
-            ease: [0.16, 1, 0.3, 1],
-        },
-    }),
-};
+const blockVariants = stagger({ y: 20 });
 
 export default function About() {
     return (
         <section id="sobre-mi" className="about section">
             <div className="section__container">
                 <div className="about__content">
-                    <motion.div
+                    <m.div
                         className="about__image-wrapper"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-20px' }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.7, ease: EASE }}
                     >
                         <div className="about__image-placeholder">
                             <svg
@@ -57,21 +47,21 @@ export default function About() {
                                 <circle cx="12" cy="7" r="4" />
                             </svg>
                         </div>
-                    </motion.div>
+                    </m.div>
 
-                    <motion.div
+                    <m.div
                         className="about__text"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-20px' }}
-                        transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
                     >
                         <h2 className="about__heading">Nuestra Esencia</h2>
                         <div className="about__gold-line" />
 
                         <div className="about__blocks">
                             {sections.map((section, i) => (
-                                <motion.div
+                                <m.div
                                     key={section.id}
                                     className="about__block"
                                     custom={i}
@@ -82,11 +72,11 @@ export default function About() {
                                 >
                                     <h3 className="about__block-title">{section.title}</h3>
                                     <p className="about__paragraph">{section.text}</p>
-                                </motion.div>
+                                </m.div>
                             ))}
                         </div>
 
-                        <motion.p
+                        <m.p
                             className="about__closing"
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
@@ -95,8 +85,8 @@ export default function About() {
                         >
                             Más que vestir, Perle Noire invita a habitar la propia identidad,
                             a convertir lo oculto en arte y la vulnerabilidad en poder.
-                        </motion.p>
-                    </motion.div>
+                        </m.p>
+                    </m.div>
                 </div>
             </div>
         </section>

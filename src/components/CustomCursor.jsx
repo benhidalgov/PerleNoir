@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { m, useMotionValue, useSpring } from 'framer-motion';
 import './CustomCursor.css';
 
 export default function CustomCursor() {
@@ -50,7 +50,7 @@ export default function CustomCursor() {
   }
 
   return (
-    <motion.div
+    <m.div
       className={`victorian-heart ${isHovering ? 'victorian-heart--hover' : ''}`}
       style={{
         x: cursorXSpring,
@@ -73,7 +73,7 @@ export default function CustomCursor() {
         </defs>
 
         {/* Glow behind the heart (visible on hover) */}
-        <motion.circle 
+        <m.circle 
           cx="20" cy="20" r="16" 
           fill="var(--color-red)" 
           initial={{ opacity: 0, scale: 0.5 }}
@@ -111,15 +111,15 @@ export default function CustomCursor() {
         </g>
 
         {/* The Black Pearl swinging from the top intersection */}
-        <motion.g 
+        <m.g 
           animate={isHovering ? { rotate: [0, 14, -12, 10, -6, 0] } : { rotate: 0 }}
           transition={isHovering ? { repeat: Infinity, duration: 2.2, ease: "easeInOut" } : { duration: 0.4 }}
           style={{ originX: '20px', originY: '12px' }}
         >
           <line x1="20" y1="12" x2="20" y2="19" stroke="currentColor" strokeWidth="0.8" />
           <circle cx="20" cy="21.5" r="2.5" fill="url(#pearlGrad)" />
-        </motion.g>
+        </m.g>
       </svg>
-    </motion.div>
+    </m.div>
   );
 }

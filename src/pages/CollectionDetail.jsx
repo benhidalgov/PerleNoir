@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
+import { EASE } from '../lib/motion';
 import { getCollectionBySlug } from '../data/collections';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -35,54 +36,54 @@ export default function CollectionDetail() {
       <div className="collection-detail">
         {/* Hero Banner */}
         <section className="collection-hero">
-          <motion.div
+          <m.div
             className="collection-hero__content"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease: EASE }}
           >
             <Link to="/#colecciones" className="collection-hero__back">
               ← Volver a Colecciones
             </Link>
 
-            <motion.span
+            <m.span
               className="collection-hero__tag"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
               {collection.tag}
-            </motion.span>
+            </m.span>
 
-            <motion.h1
+            <m.h1
               className="collection-hero__title"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
               {collection.title}
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               className="collection-hero__subtitle"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.8 }}
             >
               {collection.subtitle}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               className="collection-hero__divider"
               initial={{ width: 0 }}
               animate={{ width: 60 }}
               transition={{ delay: 0.7, duration: 0.6 }}
             />
-          </motion.div>
+          </m.div>
         </section>
 
         {/* Description */}
-        <motion.section
+        <m.section
           className="collection-description"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -97,11 +98,11 @@ export default function CollectionDetail() {
             <div className="collection-description__ornament-diamond" />
             <div className="collection-description__ornament-line" />
           </div>
-        </motion.section>
+        </m.section>
 
         {/* Details / Metadata */}
         {collection.details && collection.details.length > 0 && (
-          <motion.div
+          <m.div
             className="collection-details"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -109,7 +110,7 @@ export default function CollectionDetail() {
             transition={{ duration: 0.6 }}
           >
             {collection.details.map((detail, i) => (
-              <motion.div
+              <m.div
                 key={detail.label}
                 className="collection-detail-item"
                 initial={{ opacity: 0, y: 20 }}
@@ -119,14 +120,14 @@ export default function CollectionDetail() {
               >
                 <span className="collection-detail-item__label">{detail.label}</span>
                 <span className="collection-detail-item__value">{detail.value}</span>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         )}
 
         {/* Gallery */}
         <section className="collection-gallery">
-          <motion.h2
+          <m.h2
             className="collection-gallery__title"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -134,12 +135,12 @@ export default function CollectionDetail() {
             transition={{ duration: 0.6 }}
           >
             Galería
-          </motion.h2>
+          </m.h2>
 
           <div className="collection-gallery__grid">
             {collection.images && collection.images.length > 0 ? (
               collection.images.map((image, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   className="collection-gallery__item"
                   initial={{ opacity: 0, y: 30 }}
@@ -157,7 +158,7 @@ export default function CollectionDetail() {
                       {image.caption}
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               ))
             ) : (
               <div className="collection-gallery__empty">
