@@ -6,6 +6,9 @@
  * - Thumb: max 800px wide (cards/cover)
  * - Tiny: 20px wide (blur placeholder)
  *
+ * Source images live in raw/collections/<slug>/ (not served).
+ * Output goes to public/collections/<slug>/optimized/ (served).
+ *
  * Run: node scripts/optimize-images.mjs
  */
 
@@ -19,7 +22,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = join(__dirname, '..');
 
-const COLLECTIONS_DIR = join(ROOT, 'public', 'collections');
+const RAW_DIR = join(ROOT, 'raw', 'collections');
+const OUTPUT_DIR = join(ROOT, 'public', 'collections');
 const QUALITY = 80;
 
 const SIZES = [
@@ -28,24 +32,26 @@ const SIZES = [
   { suffix: '-tiny', maxWidth: 20 },   // blur placeholder
 ];
 
-async function optimizeCollection(collectionDir) {
-  const files = await readdir(collectionDir);
+async function optimizeCollection(collectionName) {
+  const inputDir = join(RAW_DIR, collectionName);
+  const outputDir = join(OUTPUT_DIR, collectionName, 'optimized');
+
+  const files = await readdir(inputDir);
   const images = files.filter((f) => {
     const ext = extname(f).toLowerCase();
     return ['.jpg', '.jpeg', '.png'].includes(ext) &&
       !f.includes('-thumb') && !f.includes('-tiny') && !f.includes('-optimized');
   });
 
-  const optimizedDir = join(collectionDir, 'optimized');
-  await mkdir(optimizedDir, { recursive: true });
+  await mkdir(outputDir, { recursive: true });
 
   for (const image of images) {
-    const inputPath = join(collectionDir, image);
+    const inputPath = join(inputDir, image);
     const name = basename(image, extname(image));
 
     for (const size of SIZES) {
       const outputName = `${name}${size.suffix}.webp`;
-      const outputPath = join(optimizedDir, outputName);
+      const outputPath = join(outputDir, outputName);
 
       try {
         await sharp(inputPath)
@@ -65,16 +71,15 @@ async function optimizeCollection(collectionDir) {
 async function main() {
   console.log('Optimizing collection images...\n');
 
-  const collections = await readdir(COLLECTIONS_DIR);
+  const collections = await readdir(RAW_DIR);
 
   for (const collection of collections) {
-    const collectionPath = join(COLLECTIONS_DIR, collection);
     console.log(`> ${collection}`);
-    await optimizeCollection(collectionPath);
+    await optimizeCollection(collection);
     console.log('');
   }
 
-  console.log('Done! Optimized images are in /optimized/ subdirectories.');
+  console.log('Done! Optimized images are in public/collections/<slug>/optimized/.');
   console.log('   Update collections.js to use the new paths.');
 }
 

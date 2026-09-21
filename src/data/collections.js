@@ -3,7 +3,7 @@
  *
  * To add a new collection:
  * 1. Add an entry to the `collections` array below
- * 2. Place images in public/collections/<slug>/
+ * 2. Place source images in raw/collections/<slug>/
  * 3. Run: node scripts/optimize-images.mjs
  * 4. Reference the optimized paths in the `images` array
  */

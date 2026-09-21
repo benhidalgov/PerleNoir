@@ -5,7 +5,7 @@
 /* Font Faces */
 @font-face {
   font-family: 'Bilment';
-  src: url('./assets/fonts/Bilment-Regular.otf') format('opentype');
+  src: url('./assets/fonts/Bilment-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,9 +13,33 @@
 
 @font-face {
   font-family: 'Bilment';
-  src: url('./assets/fonts/Bilment-Italic.otf') format('opentype');
+  src: url('./assets/fonts/Bilment-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-latin-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 

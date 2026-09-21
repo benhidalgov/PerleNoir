@@ -58,12 +58,12 @@ export default function Contact() {
                 >
                     <div className="contact__info">
                         <a
-                            href="mailto:hola@perlenoire.com"
+                            href="Design.perlenoire@gmail.com"
                             className="contact__item contact__item--link"
                         >
                             <div className="contact__icon"><MailIcon /></div>
                             <span className="contact__label">Email</span>
-                            <span className="contact__value">hola@perlenoire.com</span>
+                            <span className="contact__value">Design.perlenoire@gmail.com</span>
                         </a>
 
                         <div className="contact__item">

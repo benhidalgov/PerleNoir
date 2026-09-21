@@ -72,8 +72,8 @@ export function LaceDivider({ variant = 'light', flip = false, className = '', s
                         <circle cx="20" cy="21" r="1.1" fill="currentColor" opacity="0.85" />
 
                         {/* Side rosettes */}
-                        <circle cx="12" cy="21" r="0.9" fill="currentColor" opacity="0.4" />
-                        <circle cx="28" cy="21" r="0.9" fill="currentColor" opacity="0.4" />
+                        <circle cx="12" cy="21" r="0.9" fill="currentColor" opacity="0.6" />
+                        <circle cx="28" cy="21" r="0.9" fill="currentColor" opacity="0.6" />
 
                         {/* 6. Scalloped hem contour line */}
                         <path d="M0,21 C5,24 10,31 20,38 C30,31 35,24 40,21" fill="none" stroke="currentColor" strokeWidth="0.95" opacity="0.8" />
