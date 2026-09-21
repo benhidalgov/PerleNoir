@@ -9,7 +9,6 @@
  */
 
 const OPT = '/collections/umbral-de-lucidez/optimized';
-const RAW = '/collections/umbral-de-lucidez';
 
 const collections = [
   {

@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import HomePage from './pages/HomePage';
-import CollectionDetail from './pages/CollectionDetail';
 import Entrance from './components/Entrance';
 import CustomCursor from './components/CustomCursor';
+
+const CollectionDetail = lazy(() => import('./pages/CollectionDetail'));
 
 /* Scroll to top on route change */
 function ScrollToTop() {
@@ -42,10 +43,12 @@ function App() {
       </AnimatePresence>
       
       {!showEntrance && (
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/coleccion/:slug" element={<CollectionDetail />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/coleccion/:slug" element={<CollectionDetail />} />
+          </Routes>
+        </Suspense>
       )}
     </BrowserRouter>
   );

@@ -154,8 +154,9 @@
         gap: var(--space-md);
         z-index: 1000;
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
-        transition: opacity var(--transition-normal);
+        transition: opacity var(--transition-normal), visibility 0s var(--transition-normal);
     }
 
     [data-theme="light"] .navbar__mobile-menu {
@@ -165,7 +166,9 @@
 
     .navbar__mobile-menu--open {
         opacity: 1;
+        visibility: visible;
         pointer-events: all;
+        transition: opacity var(--transition-normal), visibility 0s;
     }
 
     .navbar__mobile-link {

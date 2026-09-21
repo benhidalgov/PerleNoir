@@ -54,29 +54,27 @@ async function optimizeCollection(collectionDir) {
           .toFile(outputPath);
 
         const stats = await sharp(outputPath).metadata();
-        console.log(
-          `  ✓ ${outputName} (${stats.width}x${stats.height})`
-        );
+        console.log(`  OK ${outputName} (${stats.width}x${stats.height})`);
       } catch (err) {
-        console.error(`  ✗ ${outputName}: ${err.message}`);
+        console.error(`  FAIL ${outputName}: ${err.message}`);
       }
     }
   }
 }
 
 async function main() {
-  console.log('🖼  Optimizing collection images...\n');
+  console.log('Optimizing collection images...\n');
 
   const collections = await readdir(COLLECTIONS_DIR);
 
   for (const collection of collections) {
     const collectionPath = join(COLLECTIONS_DIR, collection);
-    console.log(`📁 ${collection}`);
+    console.log(`> ${collection}`);
     await optimizeCollection(collectionPath);
     console.log('');
   }
 
-  console.log('✅ Done! Optimized images are in /optimized/ subdirectories.');
+  console.log('Done! Optimized images are in /optimized/ subdirectories.');
   console.log('   Update collections.js to use the new paths.');
 }
 

@@ -1,5 +1,5 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import AtmosphereParticles from './AtmosphereParticles';
 import './Entrance.css';
 
 /**
@@ -78,7 +78,15 @@ const SpiderWeb = () => {
     );
 };
 
-export default function Entrance() {
+export default function Entrance({ onEnter }) {
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === 'Enter' || e.key === 'Escape') onEnter?.();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [onEnter]);
+
     return (
         <motion.div
             className="entrance"
@@ -86,10 +94,8 @@ export default function Entrance() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            onClick={() => onEnter?.()}
         >
-            {/* Background Ethereal Particles */}
-            <AtmosphereParticles count={24} interactive={false} />
-
             {/* Luminous Spider Web */}
             <SpiderWeb />
 
@@ -156,6 +162,16 @@ export default function Entrance() {
                     Moda Alternativa &amp; Alta Sensibilidad
                 </motion.p>
             </div>
+
+            <motion.button
+                className="entrance__skip"
+                onClick={(e) => { e.stopPropagation(); onEnter?.(); }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 2.4 }}
+            >
+                Entrar →
+            </motion.button>
         </motion.div>
     );
 }
