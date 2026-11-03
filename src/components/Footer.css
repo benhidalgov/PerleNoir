@@ -70,7 +70,7 @@
 }
 
 .footer__social-link:hover {
-    color: var(--color-red);
+    color: var(--color-red-text);
 }
 
 [data-theme="light"] .footer__copy,

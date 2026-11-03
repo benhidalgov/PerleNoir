@@ -45,31 +45,35 @@
 
 /* CSS Custom Properties */
 :root {
-  /* Brand Colors */
-  --color-burgundy: #2A0D10;
-  --color-offwhite: #F7F5F6;
-  --color-black: #150B0E;
+  /* Brand Colors — base: grafito, vino y ciruela + acentos en blanco */
+  --color-burgundy: #2A0F14;
+  --color-offwhite: #FFFFFF;
+  --color-black: #1D1D1B;
 
   /* Extended Palette */
-  --color-burgundy-light: #3d1a1e;
+  --color-burgundy-light: #3B2C38;
   --color-burgundy-dark: #1a0709;
-  --color-gold: #c9a96e;
-  --color-gold-light: #d4bc8e;
+  --color-gold: #FFFFFF;
+  --color-gold-light: #FFFFFF;
 
   /* Red Accents */
   --color-red: #8B1E1E;
   --color-red-warm: #a52a2a;
   --color-red-dark: #6b1515;
 
+  /* Rojo solo para TEXTO: #8B1E1E sobre el fondo oscuro da 2,12:1 y falla
+     WCAG AA. Los rojos de marca quedan para bordes, fondos y ornamentos. */
+  --color-red-text: #d95f5f;
+
   /* RGB Triplets — single source of truth for alpha compositing:
      use as rgba(var(--color-red-rgb), 0.4) */
-  --color-burgundy-rgb: 42, 13, 16;
-  --color-offwhite-rgb: 247, 245, 246;
-  --color-black-rgb: 21, 11, 14;
-  --color-burgundy-light-rgb: 61, 26, 30;
+  --color-burgundy-rgb: 42, 15, 20;
+  --color-offwhite-rgb: 255, 255, 255;
+  --color-black-rgb: 29, 29, 27;
+  --color-burgundy-light-rgb: 59, 44, 56;
   --color-burgundy-dark-rgb: 26, 7, 9;
-  --color-gold-rgb: 201, 169, 110;
-  --color-gold-light-rgb: 212, 188, 142;
+  --color-gold-rgb: 255, 255, 255;
+  --color-gold-light-rgb: 255, 255, 255;
   --color-red-rgb: 139, 30, 30;
   --color-red-warm-rgb: 165, 42, 42;
   --color-red-dark-rgb: 107, 21, 21;
@@ -106,6 +110,9 @@
   --color-gold-light: #8B1E1E; /* Darker accent for subtitle */
   --color-gold: #b38947; /* Antique gold lace */
 
+  /* Sobre marfil el rojo de marca ya da 8,6:1 */
+  --color-red-text: #8B1E1E;
+
   --color-black-rgb: 250, 248, 246;
   --color-offwhite-rgb: 26, 7, 9;
   --color-burgundy-rgb: 250, 248, 246;
@@ -124,7 +131,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* No global smooth scrolling: route changes must jump instantly.
+     Smooth scrolling is requested per call (see Navbar scrollIntoView). */
   font-size: 16px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -139,7 +147,6 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color var(--transition-normal), color var(--transition-normal);
-  cursor: none; /* Custom cursor */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -149,13 +156,55 @@ img, svg, canvas, .project-card, .about__image-wrapper, .hero__logo-container {
   -webkit-backface-visibility: hidden;
 }
 
-a, button, [role="button"] {
+/* El cursor nativo se oculta SOLO cuando el cursor propio está montado
+   (CustomCursor agrega la clase). Si el JS falla, o si el usuario pidió menos
+   movimiento, conserva su cursor normal. */
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
   cursor: none;
 }
 
 @media (pointer: coarse) {
-  body { cursor: auto; }
-  a, button, [role="button"] { cursor: pointer; }
+  html.has-custom-cursor body { cursor: auto; }
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] { cursor: pointer; }
+}
+
+/* Skip link: primer elemento enfocable, visible solo al navegar con teclado */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  z-index: 9995; /* escala: navbar 1000 · lightbox 5000 · entrada 9990 · cursor 10000 */
+  padding: 10px 20px;
+  background-color: var(--color-burgundy);
+  color: var(--color-offwhite);
+  border: 1px solid var(--color-gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform var(--transition-fast);
+}
+
+/* :focus (no :focus-visible) para que también aparezca con foco programático */
+.skip-link:focus {
+  transform: translate(-50%, 12px);
+}
+
+/* Fallback de Suspense mientras carga el chunk de una ruta */
+.route-loader {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
 }
 
 h1,
@@ -244,6 +293,12 @@ ul {
 /* Section base */
 .section {
   padding: var(--space-xl) var(--space-md);
+}
+
+/* El destino del scroll arranca bajo la navbar fija, no debajo */
+.hero,
+.section {
+  scroll-margin-top: var(--nav-height);
 }
 
 .section__container {

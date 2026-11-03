@@ -226,32 +226,6 @@
     transition: color var(--transition-normal);
 }
 
-.entrance__skip {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    background: transparent;
-    border: 1px solid rgba(var(--color-gold-rgb), 0.5);
-    color: var(--color-gold-light);
-    font-family: var(--font-body);
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    padding: 11px 30px;
-    cursor: pointer;
-    transition: border-color var(--transition-normal), color var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.entrance__skip:hover,
-.entrance__skip:focus-visible {
-    border-color: var(--color-red);
-    color: var(--color-offwhite);
-    box-shadow: 0 0 14px rgba(var(--color-red-rgb), 0.4);
-    outline: none;
-}
-
 /* ==========================================
    Light Mode (Modo Vigilia) Overrides
    ========================================== */
@@ -315,17 +289,6 @@
         rgba(var(--color-red-rgb), 0.6),
         transparent
     );
-}
-
-[data-theme="light"] .entrance__skip {
-    color: var(--color-red);
-    border-color: rgba(var(--color-red-rgb), 0.4);
-}
-
-[data-theme="light"] .entrance__skip:hover,
-[data-theme="light"] .entrance__skip:focus-visible {
-    color: var(--color-offwhite);
-    border-color: var(--color-red);
 }
 
 @media (max-width: 768px) {

@@ -1,5 +1,7 @@
 import { m } from 'framer-motion';
 import { EASE, stagger } from '../lib/motion';
+import { getPortrait } from '../data/portrait';
+import ProgressiveImage from './ProgressiveImage';
 import './About.css';
 
 const sections = [
@@ -23,6 +25,9 @@ const sections = [
 const blockVariants = stagger({ y: 20 });
 
 export default function About() {
+    // null mientras no exista raw/sobre-mi.jpg (ver scripts/optimize-images.mjs)
+    const portrait = getPortrait();
+
     return (
         <section id="sobre-mi" className="about section">
             <div className="section__container">
@@ -34,19 +39,32 @@ export default function About() {
                         viewport={{ once: true, margin: '-20px' }}
                         transition={{ duration: 0.7, ease: EASE }}
                     >
-                        <div className="about__image-placeholder">
-                            <svg
-                                className="about__image-placeholder-icon"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1"
-                                style={{ color: 'rgba(247,245,246,0.4)' }}
-                            >
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </svg>
-                        </div>
+                        {portrait ? (
+                            <ProgressiveImage
+                                src={portrait.src}
+                                srcSet={portrait.srcSet}
+                                avifSrcSet={portrait.avifSrcSet}
+                                sizes="(max-width: 768px) 90vw, 400px"
+                                tinySrc={portrait.tiny}
+                                width={portrait.width}
+                                height={portrait.height}
+                                alt="Retrato de la diseñadora de Perle Noire"
+                                className="about__image"
+                            />
+                        ) : (
+                            <div className="about__image-placeholder">
+                                <svg
+                                    className="about__image-placeholder-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1"
+                                >
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </div>
+                        )}
                     </m.div>
 
                     <m.div

@@ -58,3 +58,14 @@
 .progressive-image__full--loaded {
   opacity: 1;
 }
+
+/* Si la imagen no existe, el hueco queda con un degradado de marca en vez de
+   mostrar el icono roto del navegador (la <img> sigue con opacity 0). */
+.progressive-image--failed {
+  background: linear-gradient(
+    135deg,
+    var(--color-burgundy-dark) 0%,
+    var(--color-burgundy) 50%,
+    var(--color-burgundy-dark) 100%
+  );
+}

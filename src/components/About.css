@@ -119,6 +119,7 @@
     width: 80px;
     height: 80px;
     opacity: 0.2;
+    color: rgba(var(--color-offwhite-rgb), 0.4);
 }
 
 .about__text {
@@ -151,7 +152,7 @@
 .about__closing {
     font-size: 0.95rem;
     line-height: 1.8;
-    color: var(--color-red-warm);
+    color: var(--color-red-text);
     font-style: italic;
     font-weight: 400;
     margin-top: var(--space-sm);
@@ -200,40 +201,7 @@
 }
 
 [data-theme="light"] .about__image-placeholder-icon {
-    color: rgba(var(--color-red-rgb), 0.35) !important;
-}
-
-
-.about__stats {
-    display: flex;
-    gap: var(--space-md);
-    margin-top: var(--space-sm);
-    padding-top: var(--space-sm);
-    border-top: 1px solid rgba(var(--color-red-rgb), 0.2);
-}
-
-.about__stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.about__stat-number {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    color: var(--color-offwhite);
-}
-
-.about__stat-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(var(--color-offwhite-rgb), 0.5);
-    font-weight: 500;
-}
-
-[data-theme="light"] .about__stat-label {
-    color: rgba(var(--color-offwhite-rgb), 0.6);
+    color: rgba(var(--color-red-rgb), 0.35);
 }
 
 

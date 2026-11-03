@@ -1,0 +1,78 @@
+/* ==========================================
+   Error boundary — último recurso si el render falla
+   ========================================== */
+
+.error-boundary {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  background: linear-gradient(180deg,
+      var(--color-burgundy) 0%,
+      var(--color-burgundy-dark) 70%,
+      var(--color-black) 100%);
+}
+
+.error-boundary__ornament {
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+  letter-spacing: 0.3em;
+  margin-bottom: var(--space-sm);
+}
+
+.error-boundary__title {
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  color: var(--color-offwhite);
+  max-width: 20ch;
+}
+
+.error-boundary__divider {
+  width: 60px;
+  height: 1px;
+  margin: var(--space-sm) 0;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.error-boundary__text {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 46ch;
+  color: rgba(var(--color-offwhite-rgb), 0.7);
+}
+
+.error-boundary__button {
+  margin-top: var(--space-md);
+  padding: 12px 28px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-red);
+  transition: border-color var(--transition-normal),
+    color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.error-boundary__button:hover,
+.error-boundary__button:focus-visible {
+  color: var(--color-offwhite);
+  border-color: var(--color-red-text);
+  box-shadow: 0 0 14px rgba(var(--color-red-rgb), 0.35);
+}
+
+/* ---- Light theme (Vigilia) ---- */
+[data-theme="light"] .error-boundary {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f7f2ed 60%, #ece2da 100%);
+}
+
+[data-theme="light"] .error-boundary__text {
+  color: rgba(var(--color-offwhite-rgb), 0.75);
+}
+
+[data-theme="light"] .error-boundary__button {
+  color: var(--color-red);
+}

@@ -57,6 +57,11 @@
   position: relative;
   z-index: 1;
   max-width: 700px;
+  /* Column layout: sin esto el enlace "Volver" y el chip de la colección
+     quedan en la misma línea, pegados entre sí. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .collection-hero__back {
@@ -73,7 +78,7 @@
 }
 
 .collection-hero__back:hover {
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 .collection-hero__tag {
@@ -204,6 +209,7 @@
 
 .collection-gallery__item {
   position: relative;
+  margin: 0; /* <figure> trae margen por defecto */
   border-radius: 8px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
@@ -222,12 +228,6 @@
   transform: translateY(-4px);
 }
 
-.collection-gallery__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .collection-gallery__caption {
   position: absolute;
   bottom: 0;
@@ -243,6 +243,13 @@
 
 .collection-gallery__item:hover .collection-gallery__caption {
   opacity: 1;
+}
+
+/* En pantallas táctiles no hay hover: el caption tiene que verse siempre */
+@media (pointer: coarse) {
+  .collection-gallery__caption {
+    opacity: 1;
+  }
 }
 
 /* Empty state */
@@ -279,6 +286,63 @@
   color: var(--color-offwhite);
 }
 
+/* ---- Abrir el visor desde una foto ---- */
+.collection-gallery__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.collection-gallery__open:focus-visible {
+  outline: 2px solid var(--color-red-text);
+  outline-offset: 2px;
+}
+
+/* ---- Créditos ---- */
+.collection-credits {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  text-align: center;
+}
+
+.collection-credits__title {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--color-offwhite);
+  margin-bottom: var(--space-md);
+}
+
+.collection-credits__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.collection-credits__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.collection-credits__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-red-text);
+}
+
+.collection-credits__value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--color-offwhite);
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   .collection-hero {
@@ -298,4 +362,79 @@
   .collection-gallery__grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================
+   Amuleto — dreamcore
+   Pantone TCX: 19-0303 Jet Black · 19-3316 Plum Perfect · 15-3817 Lavender
+                13-1520 Rose Quartz · 11-0601 Bright White
+   Hex aproximados (simulación de pantalla, igual que los de pantone.com).
+   Alcance: solo lo que vive dentro de <main class="collection-detail">.
+   ========================================== */
+
+.collection-detail--amuleto {
+  --color-black: #2d2c2f;              /* Jet Black — fondo de página */
+  --color-black-rgb: 45, 44, 47;
+  --color-burgundy-dark: #473442;      /* Plum Perfect — hero y base del encaje */
+  --color-burgundy-dark-rgb: 71, 52, 66;
+  --color-burgundy: #473442;
+  --color-burgundy-rgb: 71, 52, 66;
+  --color-offwhite: #f4f5f0;           /* Bright White — texto */
+  --color-offwhite-rgb: 244, 245, 240;
+  --color-gold: #afa4ce;               /* Lavender — ornamentos */
+  --color-gold-rgb: 175, 164, 206;
+  --color-gold-light: #afa4ce;
+  --color-gold-light-rgb: 175, 164, 206;
+  --color-red: #f7cac9;                /* Rose Quartz — bordes, tags, foco */
+  --color-red-rgb: 247, 202, 201;
+  --color-red-text: #f7cac9;
+}
+
+/* Niebla: el único movimiento de la página, lenta y en una sola dirección */
+.collection-detail--amuleto .collection-hero::after {
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(247, 202, 201, 0.32) 0%, transparent 58%),
+    radial-gradient(ellipse at 18% 5%, rgba(175, 164, 206, 0.38) 0%, transparent 55%);
+  background-position: 50% 95%, 18% 5%;
+  animation: amuleto-fog 24s ease-in-out infinite alternate;
+}
+
+@keyframes amuleto-fog {
+  from {
+    background-position: 50% 95%, 18% 5%;
+  }
+  to {
+    background-position: 58% 88%, 26% 12%;
+  }
+}
+
+/* Título dentro de la niebla: glow difuminado, sin movimiento */
+.collection-detail--amuleto .collection-hero__title {
+  text-shadow:
+    0 0 26px rgba(175, 164, 206, 0.5),
+    0 0 70px rgba(247, 202, 201, 0.28);
+}
+
+/* ---- Modo Vigilia (light): la isla pastel, misma paleta TCX ---- */
+[data-theme="light"] .collection-detail--amuleto {
+  --color-black: #f4f5f0;              /* Bright White */
+  --color-black-rgb: 244, 245, 240;
+  --color-burgundy-dark: #f7cac9;      /* Rose Quartz — hero */
+  --color-burgundy-dark-rgb: 247, 202, 201;
+  --color-burgundy: #afa4ce;           /* Lavender */
+  --color-burgundy-rgb: 175, 164, 206;
+  --color-offwhite: #2d2c2f;           /* Jet Black — tinta */
+  --color-offwhite-rgb: 45, 44, 47;
+  --color-gold: #473442;               /* Plum Perfect */
+  --color-gold-rgb: 71, 52, 66;
+  --color-gold-light: #473442;
+  --color-gold-light-rgb: 71, 52, 66;
+  --color-red: #473442;
+  --color-red-rgb: 71, 52, 66;
+  --color-red-text: #473442;
+}
+
+/* La regla light de la plantilla pone marfil: acá manda la paleta Amuleto */
+[data-theme="light"] .collection-detail--amuleto .collection-hero {
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f7cac9 62%, #afa4ce 100%);
 }

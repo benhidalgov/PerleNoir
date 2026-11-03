@@ -121,6 +121,15 @@
     transform: scale(1.03);
 }
 
+/* Amuleto — dreamcore. Mismo mapa de colores que la página de la colección:
+   Jet Black + Plum Perfect con niebla Lavender y Rose Quartz. */
+.project-card__image--amuleto {
+    background:
+        radial-gradient(ellipse at 28% 18%, rgba(175, 164, 206, 0.55) 0%, transparent 62%),
+        radial-gradient(ellipse at 78% 88%, rgba(247, 202, 201, 0.45) 0%, transparent 60%),
+        linear-gradient(135deg, #2d2c2f 0%, #473442 70%, #473442 100%);
+}
+
 /* ---- Overlay ---- */
 .project-card__overlay {
     position: absolute;
@@ -243,7 +252,7 @@
 }
 
 .project-card:hover .project-card__cta {
-    color: var(--color-red);
+    color: var(--color-red-text);
     border-color: var(--color-red-warm);
 }
 

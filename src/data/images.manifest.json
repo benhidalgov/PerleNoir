@@ -1,0 +1,325 @@
+{
+  "$comment": "Generado por scripts/optimize-images.mjs — no editar a mano. Rutas relativas a la raíz de public/.",
+  "collections": {
+    "umbral-de-lucidez": {
+      "images": {
+        "SESION-02-14": {
+          "file": "SESION-02-14",
+          "original": "SESION-02-14",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-14-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-14-tiny.webp"
+        },
+        "SESION-02-19": {
+          "file": "SESION-02-19",
+          "original": "SESION-02-19",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-19-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-19-tiny.webp"
+        },
+        "SESION-02-21": {
+          "file": "SESION-02-21",
+          "original": "SESION-02-21",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-21-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-21-tiny.webp"
+        },
+        "SESION-02-22 (1)": {
+          "file": "SESION-02-22-1",
+          "original": "SESION-02-22 (1)",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-22-1-tiny.webp"
+        },
+        "SESION-02-24": {
+          "file": "SESION-02-24",
+          "original": "SESION-02-24",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-24-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-24-tiny.webp"
+        },
+        "SESION-02-26": {
+          "file": "SESION-02-26",
+          "original": "SESION-02-26",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-26-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-26-tiny.webp"
+        },
+        "SESION-02-36": {
+          "file": "SESION-02-36",
+          "original": "SESION-02-36",
+          "width": 1400,
+          "height": 933,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-36-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-36-tiny.webp"
+        },
+        "SESION-02-45": {
+          "file": "SESION-02-45",
+          "original": "SESION-02-45",
+          "width": 1400,
+          "height": 933,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-45-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-45-tiny.webp"
+        },
+        "SESION-02-7": {
+          "file": "SESION-02-7",
+          "original": "SESION-02-7",
+          "width": 1400,
+          "height": 2100,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/umbral-de-lucidez/optimized/SESION-02-7-1400.avif"
+            }
+          ],
+          "tiny": "collections/umbral-de-lucidez/optimized/SESION-02-7-tiny.webp"
+        }
+      }
+    }
+  },
+  "portrait": null
+}

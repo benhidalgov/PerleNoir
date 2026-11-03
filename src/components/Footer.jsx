@@ -23,22 +23,6 @@ export default function Footer() {
                     >
                         Instagram
                     </a>
-                    <a
-                        href="https://pinterest.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer__social-link"
-                    >
-                        Pinterest
-                    </a>
-                    <a
-                        href="https://behance.net"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer__social-link"
-                    >
-                        Behance
-                    </a>
                 </div>
 
                 <p className="footer__copy">

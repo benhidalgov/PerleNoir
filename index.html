@@ -3,15 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo-icon.png" />
+    <link rel="apple-touch-icon" href="/logo-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Perle Noire — Portafolio de Diseño de Vestuario. Moda alternativa, delicada y expresiva." />
     <meta name="theme-color" content="#2A0D10" />
     <title>Perle Noire — Diseño de Vestuario</title>
 
+    <!-- Vista previa al compartir. %SITE_URL% lo resuelve el plugin de
+         vite.config.js: en Vercel sale de VERCEL_PROJECT_PRODUCTION_URL y en
+         local de VITE_SITE_URL (si no hay ninguno, queda relativo). -->
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Perle Noire" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content="Perle Noire — Diseño de Vestuario" />
+    <meta property="og:description" content="Moda alternativa, delicada y expresiva. Portafolio de diseño de vestuario: colecciones, manifiesto y contacto." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og/perle-noire.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Perle Noire — Umbral de Lucidez" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Perle Noire — Diseño de Vestuario" />
+    <meta name="twitter:description" content="Moda alternativa, delicada y expresiva. Portafolio de diseño de vestuario." />
+    <meta name="twitter:image" content="%SITE_URL%/og/perle-noire.jpg" />
+
     <link rel="preload" href="./src/assets/fonts/Bilment-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./src/assets/fonts/Bilment-Italic.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Early theme detection to prevent flash of wrong theme -->
+    <!-- Early theme detection to prevent flash of wrong theme.
+         Keep the storage key in sync with src/lib/constants.js. -->
     <script>
       (function () {
         try {
@@ -19,6 +41,10 @@
           var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
           var theme = saved || (prefersLight ? 'light' : 'dark');
           document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#faf8f6' : '#2A0D10');
+          }
         } catch (e) {}
       })();
     </script>

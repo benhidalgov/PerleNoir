@@ -33,7 +33,7 @@ const SpiderWeb = () => {
                         className="spider-spoke"
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{ pathLength: 1, opacity: 0.85 }}
-                        transition={{ duration: 1.6, delay: i * 0.04, ease: "easeOut" }}
+                        transition={{ duration: 0.9, delay: i * 0.025, ease: "easeOut" }}
                     />
                 );
             })}
@@ -68,8 +68,8 @@ const SpiderWeb = () => {
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{ pathLength: 1, opacity: 0.78 }}
                         transition={{
-                            duration: 1.6,
-                            delay: 0.25 + ringIndex * 0.12,
+                            duration: 0.9,
+                            delay: 0.15 + ringIndex * 0.06,
                             ease: "easeInOut",
                         }}
                     />
@@ -94,7 +94,7 @@ export default function Entrance({ onEnter }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
-            transition={{ duration: 1, ease: EASE }}
+            transition={{ duration: 0.45, ease: EASE }}
             onClick={() => onEnter?.()}
         >
             {/* Luminous Spider Web */}
@@ -106,7 +106,7 @@ export default function Entrance({ onEnter }) {
                     className="entrance__logo-container"
                     initial={{ scale: 0.85, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
+                    transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
                 >
                     <img
                         src="/logo-icon.png"
@@ -122,14 +122,14 @@ export default function Entrance({ onEnter }) {
                     className="entrance__divider"
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: 90, opacity: 1 }}
-                    transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
+                    transition={{ duration: 0.5, delay: 0.5, ease: 'easeInOut' }}
                 />
 
                 <m.h1
                     className="entrance__title"
                     initial={{ opacity: 0, y: 15, letterSpacing: '0.2em' }}
                     animate={{ opacity: 1, y: 0, letterSpacing: '0.4em' }}
-                    transition={{ duration: 1, delay: 1.2, ease: EASE }}
+                    transition={{ duration: 0.5, delay: 0.6, ease: EASE }}
                 >
                     PERLE NOIRE
                 </m.h1>
@@ -138,7 +138,7 @@ export default function Entrance({ onEnter }) {
                     className="entrance__ornament-center"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 1.5, duration: 0.6 }}
+                    transition={{ delay: 0.85, duration: 0.35 }}
                 >
                     <div className="entrance__ornament-line" />
                     <span className="entrance__ornament-symbol">✦</span>
@@ -149,7 +149,7 @@ export default function Entrance({ onEnter }) {
                     className="entrance__tagline"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 1.7 }}
+                    transition={{ duration: 0.45, delay: 1 }}
                 >
                     De la sombra nace nuestro brillo
                 </m.p>
@@ -158,21 +158,11 @@ export default function Entrance({ onEnter }) {
                     className="entrance__sub"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 2.1 }}
+                    transition={{ duration: 0.45, delay: 1.2 }}
                 >
                     Moda Alternativa &amp; Alta Sensibilidad
                 </m.p>
             </div>
-
-            <m.button
-                className="entrance__skip"
-                onClick={(e) => { e.stopPropagation(); onEnter?.(); }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 2.4 }}
-            >
-                Entrar →
-            </m.button>
         </m.div>
     );
 }

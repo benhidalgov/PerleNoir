@@ -1,31 +1,62 @@
 import { useParams, Link } from 'react-router-dom';
-import { m } from 'framer-motion';
+import { useCallback, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { EASE } from '../lib/motion';
 import { getCollectionBySlug } from '../data/collections';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { RedStripe } from '../components/LaceDivider';
 import ProgressiveImage from '../components/ProgressiveImage';
+import Lightbox from '../components/Lightbox';
+import { usePageMeta } from '../lib/meta';
 import './CollectionDetail.css';
 
 export default function CollectionDetail() {
   const { slug } = useParams();
   const collection = getCollectionBySlug(slug);
 
+  // Título y descripción propios de la colección (Google ejecuta el JS)
+  usePageMeta(
+    collection ? collection.title : 'Colección no encontrada',
+    collection ? `${collection.title} — ${collection.subtitle}` : undefined
+  );
+
+  // Visor de imágenes: null = cerrado
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+
+  const stepLightbox = useCallback(
+    (delta) => {
+      setLightboxIndex((current) => {
+        if (current === null) return current;
+        const total = collection?.images?.length ?? 0;
+        if (!total) return null;
+        return (current + delta + total) % total;
+      });
+    },
+    [collection]
+  );
+
   if (!collection) {
     return (
       <>
         <Navbar />
-        <div className="collection-detail" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <main
+          id="contenido"
+          tabIndex={-1}
+          className="collection-detail"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
           <div style={{ textAlign: 'center' }}>
             <h1 style={{ color: 'var(--color-offwhite)', fontFamily: 'var(--font-heading)', fontSize: '2rem' }}>
               Colección no encontrada
             </h1>
-            <Link to="/" style={{ color: 'var(--color-red)', marginTop: '1rem', display: 'block' }}>
+            <Link to="/" style={{ color: 'var(--color-red-text)', marginTop: '1rem', display: 'block' }}>
               ← Volver al inicio
             </Link>
           </div>
-        </div>
+        </main>
       </>
     );
   }
@@ -33,7 +64,11 @@ export default function CollectionDetail() {
   return (
     <>
       <Navbar />
-      <div className="collection-detail">
+      <main
+        id="contenido"
+        tabIndex={-1}
+        className={`collection-detail${collection.theme ? ` collection-detail--${collection.theme}` : ''}`}
+      >
         {/* Hero Banner */}
         <section className="collection-hero">
           <m.div
@@ -140,25 +175,41 @@ export default function CollectionDetail() {
           <div className="collection-gallery__grid">
             {collection.images && collection.images.length > 0 ? (
               collection.images.map((image, i) => (
-                <m.div
-                  key={i}
+                <m.figure
+                  key={image.src}
                   className="collection-gallery__item"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ delay: i * 0.08, duration: 0.6 }}
                 >
-                  <ProgressiveImage
-                    src={image.src}
-                    tinySrc={image.tiny}
-                    alt={image.alt}
-                  />
+                  <button
+                    type="button"
+                    className="collection-gallery__open"
+                    onClick={(event) => {
+                      // Enfocar el disparador deja el foco listo para volver al cerrar
+                      event.currentTarget.focus();
+                      setLightboxIndex(i);
+                    }}
+                    aria-label={`Ampliar imagen: ${image.alt}`}
+                  >
+                    <ProgressiveImage
+                      src={image.src}
+                      srcSet={image.srcSet}
+                      avifSrcSet={image.avifSrcSet}
+                      sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 380px"
+                      tinySrc={image.tiny}
+                      width={image.width}
+                      height={image.height}
+                      alt={image.alt}
+                    />
+                  </button>
                   {image.caption && (
-                    <div className="collection-gallery__caption">
+                    <m.figcaption className="collection-gallery__caption">
                       {image.caption}
-                    </div>
+                    </m.figcaption>
                   )}
-                </m.div>
+                </m.figure>
               ))
             ) : (
               <div className="collection-gallery__empty">
@@ -167,10 +218,43 @@ export default function CollectionDetail() {
             )}
           </div>
         </section>
-      </div>
+
+        {/* Créditos */}
+        {collection.credits && collection.credits.length > 0 && (
+          <m.section
+            className="collection-credits"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="collection-credits__title">Créditos</h2>
+            <dl className="collection-credits__list">
+              {collection.credits.map((credit) => (
+                <div className="collection-credits__item" key={credit.label}>
+                  <dt className="collection-credits__label">{credit.label}</dt>
+                  <dd className="collection-credits__value">{credit.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </m.section>
+        )}
+      </main>
 
       <RedStripe />
       <Footer />
+
+      <AnimatePresence>
+        {lightboxIndex !== null && collection.images[lightboxIndex] && (
+          <Lightbox
+            key="lightbox"
+            images={collection.images}
+            index={lightboxIndex}
+            onClose={closeLightbox}
+            onStep={stepLightbox}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import { m } from 'framer-motion';
@@ -32,28 +32,40 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const toggleRef = useRef(null);
+
+  // Escape cierra el menú móvil y devuelve el foco al botón que lo abrió
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   const handleLinkClick = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
 
-    const isHomePage = location.pathname === '/';
-
-    if (isHomePage) {
-      // On homepage: smooth scroll to section
+    if (location.pathname === '/') {
+      // On the homepage: smooth scroll to the section
       const el = document.querySelector(href);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       }
-    } else {
-      // On other pages: navigate home, then scroll after render
-      navigate('/' + href);
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      return;
     }
+
+    // From another page: navigate with the hash and let ScrollManager place the
+    // view once the homepage is mounted (no timeout guesswork).
+    navigate('/' + href);
   };
 
   const handleBrandClick = (e) => {
@@ -91,9 +103,12 @@ export default function Navbar() {
         <div className="navbar__actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <ThemeToggle />
           <button
+            ref={toggleRef}
             className={`navbar__toggle ${menuOpen ? 'navbar__toggle--open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuOpen}
+            aria-controls="navbar-mobile-menu"
           >
             <span />
             <span />
@@ -101,7 +116,10 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className={`navbar__mobile-menu ${menuOpen ? 'navbar__mobile-menu--open' : ''}`}>
+        <div
+          id="navbar-mobile-menu"
+          className={`navbar__mobile-menu ${menuOpen ? 'navbar__mobile-menu--open' : ''}`}
+        >
           {navLinks.map((link, i) => (
             <m.a
               key={link.href}

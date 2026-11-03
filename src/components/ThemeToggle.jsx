@@ -1,24 +1,28 @@
 import { useEffect, useState } from 'react';
 import { m } from 'framer-motion';
+import { THEME_COLORS, THEME_STORAGE_KEY } from '../lib/constants';
 import './ThemeToggle.css';
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
     // Check saved theme or match browser preference
-    const savedTheme = localStorage.getItem('perle-noire-theme');
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    // Keep the mobile browser chrome in sync with the active theme
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
   }, [theme]);
 
   useEffect(() => {
     // Listen to browser theme changes if user hasn't explicitly set preference
     const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
     const handleSystemThemeChange = (e) => {
-      if (!localStorage.getItem('perle-noire-theme')) {
+      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
         setTheme(e.matches ? 'light' : 'dark');
       }
     };
@@ -30,7 +34,7 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
-    localStorage.setItem('perle-noire-theme', newTheme);
+    localStorage.setItem(THEME_STORAGE_KEY, newTheme);
   };
 
   return (

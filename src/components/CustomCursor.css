@@ -5,10 +5,14 @@
   width: 40px;
   height: 40px;
   pointer-events: none;
-  z-index: 9999;
+  /* Above the entrance overlay (9999) so the pointer stays visible during the intro */
+  z-index: 10000;
   /* Shift element so the bottom tip (20, 36) is exactly at the mouse pointer */
   margin-top: -36px; 
   margin-left: -20px;
+  /* Escala desde el punto de clic (20,36), no desde el centro: al hacer hover
+     el dibujo crece sin moverse del puntero */
+  transform-origin: 50% 90%;
   
   /* Hardware acceleration for 120Hz smooth tracking */
   will-change: transform;

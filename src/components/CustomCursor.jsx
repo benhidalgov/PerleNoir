@@ -2,10 +2,17 @@ import { useEffect, useState } from 'react';
 import { m, useMotionValue, useSpring } from 'framer-motion';
 import './CustomCursor.css';
 
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouch] = useState(() => window.matchMedia('(pointer: coarse)').matches);
+  // Sin cursor propio en táctil ni con prefers-reduced-motion: un elemento que
+  // persigue el mouse es justo lo que esa preferencia pide evitar.
+  const [isEnabled] = useState(
+    () => !window.matchMedia('(pointer: coarse)').matches && !prefersReducedMotion()
+  );
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -16,7 +23,11 @@ export default function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    if (isTouch) return;
+    if (!isEnabled) return undefined;
+
+    // El CSS oculta el cursor nativo solo con esta clase: si el JS falla, el
+    // usuario conserva el cursor del sistema.
+    document.documentElement.classList.add('has-custom-cursor');
 
     const moveCursor = (e) => {
       cursorX.set(e.clientX);
@@ -38,14 +49,15 @@ export default function CustomCursor() {
     document.addEventListener('mouseenter', handleMouseEnter);
 
     return () => {
+      document.documentElement.classList.remove('has-custom-cursor');
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [cursorX, cursorY, isTouch]);
+  }, [cursorX, cursorY, isEnabled]);
 
-  if (isTouch) {
+  if (!isEnabled) {
     return null;
   }
 
@@ -58,11 +70,17 @@ export default function CustomCursor() {
         opacity: isVisible ? 1 : 0,
       }}
       animate={{
-        scale: isHovering ? 1.08 : 1,
+        scale: isHovering ? 1.15 : 1,
       }}
       transition={{ type: 'spring', damping: 25, stiffness: 400 }}
     >
-      <svg viewBox="0 0 40 40" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+      <svg
+        viewBox="0 0 40 40"
+        width="40"
+        height="40"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{ overflow: 'visible' }}
+      >
         <defs>
           <radialGradient id="pearlGrad" cx="30%" cy="30%" r="70%">
             <stop offset="0%" stopColor="#FFFFFF" />
@@ -119,6 +137,10 @@ export default function CustomCursor() {
           <line x1="20" y1="12" x2="20" y2="19" stroke="currentColor" strokeWidth="0.8" />
           <circle cx="20" cy="21.5" r="2.5" fill="url(#pearlGrad)" />
         </m.g>
+
+        {/* Ancla de clic: el punto exacto donde se hace click, siempre visible */}
+        <circle cx="20" cy="36" r="5" fill="none" stroke="currentColor" strokeWidth="1.25" opacity="0.75" />
+        <circle cx="20" cy="36" r="1.5" fill="currentColor" />
       </svg>
     </m.div>
   );

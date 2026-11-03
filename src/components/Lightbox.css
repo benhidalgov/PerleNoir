@@ -1,0 +1,147 @@
+/* ==========================================
+   Lightbox — visor de imágenes a pantalla completa
+   z-index por debajo del cursor propio (10000) para que el cursor se vea encima
+   ========================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(var(--space-sm), 5vw, var(--space-xl));
+  background-color: rgba(var(--color-black-rgb), 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox__frame {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox__image {
+  max-width: 100%;
+  max-height: min(78vh, 900px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background-color: rgba(var(--color-burgundy-rgb), 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox__caption {
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: rgba(var(--color-offwhite-rgb), 0.75);
+}
+
+/* ---- Controles ---- */
+.lightbox__close,
+.lightbox__nav {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--color-offwhite);
+  border: 1px solid rgba(var(--color-offwhite-rgb), 0.25);
+  background-color: rgba(var(--color-black-rgb), 0.55);
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.lightbox__close svg,
+.lightbox__nav svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover,
+.lightbox__close:focus-visible,
+.lightbox__nav:focus-visible {
+  border-color: var(--color-red-text);
+  color: var(--color-red-text);
+}
+
+.lightbox__close {
+  top: var(--space-md);
+  right: var(--space-md);
+}
+
+.lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--prev {
+  left: var(--space-md);
+}
+
+.lightbox__nav--next {
+  right: var(--space-md);
+}
+
+.lightbox__counter {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: rgba(var(--color-offwhite-rgb), 0.6);
+}
+
+/* ---- Tema claro (Vigilia) ---- */
+[data-theme="light"] .lightbox {
+  background-color: rgba(250, 248, 246, 0.95);
+}
+
+[data-theme="light"] .lightbox__caption {
+  color: rgba(var(--color-offwhite-rgb), 0.8);
+}
+
+[data-theme="light"] .lightbox__close,
+[data-theme="light"] .lightbox__nav {
+  color: var(--color-offwhite);
+  border-color: rgba(var(--color-red-rgb), 0.3);
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .lightbox__counter {
+  color: rgba(var(--color-offwhite-rgb), 0.6);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .lightbox__close,
+  .lightbox__nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox__nav--prev {
+    left: var(--space-xs);
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-xs);
+  }
+
+  .lightbox__image {
+    max-height: 70vh;
+  }
+}

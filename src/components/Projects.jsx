@@ -54,16 +54,32 @@ export default function Projects() {
                 {collection.coverImage ? (
                   <ProgressiveImage
                     src={collection.coverImage}
+                    srcSet={collection.coverImageSrcSet}
+                    avifSrcSet={collection.coverImageAvifSrcSet}
+                    sizes={
+                      isFeatured
+                        ? '(max-width: 900px) 100vw, 900px'
+                        : '(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 380px'
+                    }
                     tinySrc={collection.coverImageTiny}
+                    width={collection.coverWidth}
+                    height={collection.coverHeight}
                     alt={collection.title}
                     className="project-card__image"
                   />
                 ) : (
                   <div
-                    className="project-card__image"
-                    style={{
-                      background: `linear-gradient(${135 + i * 20}deg, var(--color-burgundy-dark) 0%, var(--color-burgundy) ${40 + i * 10}%, var(--color-burgundy-light) 100%)`,
-                    }}
+                    className={`project-card__image${
+                      collection.theme ? ` project-card__image--${collection.theme}` : ''
+                    }`}
+                    // Sin tema propio, el gradiente de reserva es de la casa
+                    style={
+                      collection.theme
+                        ? undefined
+                        : {
+                            background: `linear-gradient(${135 + i * 20}deg, var(--color-burgundy-dark) 0%, var(--color-burgundy) ${40 + i * 10}%, var(--color-burgundy-light) 100%)`,
+                          }
+                    }
                   />
                 )}
                 <div className={`project-card__overlay ${isFeatured ? 'project-card__overlay--visible' : ''}`}>
