@@ -1,6 +1,6 @@
 # Pendientes — Perle Noire
 
-Actualizado: 04-11-2026 (tipografía Amuleto aplicada)
+Actualizado: 04-11-2026 (cursor Pan Chang + título desenfocado)
 
 ## Colección Amuleto — hecho
 
@@ -59,10 +59,20 @@ Todo revisado por CDP (sin dependencias), oscuro y claro:
   `--font-heading`/`--font-body` + `font-family` en el scope
   `collection-detail--amuleto` (commit `7f8bd11`). Navbar/footer/home siguen
   en Bilment/Inter.
+- Título desenfocado: **hecho 04-11** — `amuleto-focus` (blur 10px → 0, 1.4s,
+  delay 0.2s junto al animate de framer); reduced-motion lo aplana a nítido.
+- Cursor nudo Pan Chang: **hecho 04-11** — `CustomCursor.jsx` detecta
+  `pathname === '/coleccion/amuleto'` y dibuja el nudo (tejido over/under +
+  lazos + tassel que se balancea en hover) en vez del corazón victoriano;
+  modifier `.victorian-heart--amuleto` en `CustomCursor.css` con Lavender/
+  Rose Quartz (variantes light oscurecidas para contrastar sobre pastel).
+  Misma ancla de clic (20,36), mismo scale 1.15, mismas protecciones
+  (touch/reduced-motion). Verificado CDP: home/umbral = corazón, amuleto =
+  nudo, reduce = sin cursor (commit `e7d286c`).
 
 ## Infra / repo
 
-- Trabajo sin commit (repo con muchos cambios sin staging).
+- Repo al día (último commit `e7d286c`).
 - Preview: `npx.cmd vite preview --port 4173` (detenido; relanzar para revisar).
 - Capturas: `%TEMP%\opencode\pn\` — para saltar la intro usar
   `--force-prefers-reduced-motion` (la intro se salta con reduced-motion).
