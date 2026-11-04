@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import collectionsData from './src/data/collections.data.js'
 
 /**
@@ -33,6 +35,18 @@ function validateCollections(collections) {
 }
 
 /**
+ * Escapes characters for HTML attributes and content.
+ */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+/**
  * URL pública del sitio, sin barra final. Fija en el dominio canónico de
  * producción: en Vercel los env de la plataforma apuntan al dominio raíz
  * (perlenoire.cl, que redirige 308 a www) y el canonical saldría mal.
@@ -44,12 +58,122 @@ function resolveSiteUrl() {
 }
 
 /**
- * SEO: resuelve %SITE_URL% en index.html y emite sitemap.xml + robots.txt con
- * las rutas reales (portada + una por colección, leídas de collections.data.js).
+ * Resolves the largest webp cover path for a collection using images.manifest.json.
+ */
+function resolveCoverPath(collection, manifest) {
+  if (!manifest) return null
+  const collectionAssets = manifest.collections?.[collection.slug]?.images
+  const coverKey = collection.coverFile || (collection.images && collection.images[0]?.file)
+  const asset = coverKey && collectionAssets ? collectionAssets[coverKey] : null
+  if (asset?.webp?.length) {
+    const largest = asset.webp[asset.webp.length - 1]
+    return largest.src.startsWith('/') ? largest.src : `/${largest.src}`
+  }
+  return null
+}
+
+/**
+ * Returns cover asset entry from manifest if available.
+ */
+function getCollectionCoverAsset(collection, manifest) {
+  if (!manifest) return null
+  const collectionAssets = manifest.collections?.[collection.slug]?.images
+  const coverKey = collection.coverFile || (collection.images && collection.images[0]?.file)
+  return coverKey && collectionAssets ? collectionAssets[coverKey] : null
+}
+
+/**
+ * Injects collection-specific metadata into base index.html.
+ */
+function prerenderCollectionHtml(baseHtml, collection, site, manifest) {
+  const title = `Perle Noire | ${collection.title}`
+  const description = collection.subtitle
+    ? `${collection.title} — ${collection.subtitle}`
+    : collection.description
+  const canonicalUrl = `${site}/coleccion/${collection.slug}`
+  const coverPath = resolveCoverPath(collection, manifest)
+  const imageUrl = `${site}${coverPath || '/og/perle-noire.jpg'}`
+  const imageAlt = `Perle Noire — ${collection.title}`
+
+  let html = baseHtml
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"/i,
+    `<meta name="description" content="${escapeHtml(description)}"`
+  )
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}"`
+  )
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"/i,
+    `<meta property="og:title" content="${escapeHtml(title)}"`
+  )
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"/i,
+    `<meta property="og:description" content="${escapeHtml(description)}"`
+  )
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"/i,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}"`
+  )
+  html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"/i,
+    `<meta property="og:image" content="${escapeHtml(imageUrl)}"`
+  )
+  html = html.replace(
+    /<meta\s+property="og:image:alt"\s+content="[^"]*"/i,
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"`
+  )
+
+  const coverAsset = getCollectionCoverAsset(collection, manifest)
+  if (coverAsset?.width && coverAsset?.height) {
+    html = html.replace(
+      /<meta\s+property="og:image:width"\s+content="[^"]*"/i,
+      `<meta property="og:image:width" content="${coverAsset.width}"`
+    )
+    html = html.replace(
+      /<meta\s+property="og:image:height"\s+content="[^"]*"/i,
+      `<meta property="og:image:height" content="${coverAsset.height}"`
+    )
+    html = html.replace(
+      /<meta\s+property="og:image:type"\s+content="[^"]*"/i,
+      `<meta property="og:image:type" content="image/webp"`
+    )
+  }
+
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"/i,
+    `<meta name="twitter:title" content="${escapeHtml(title)}"`
+  )
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"/i,
+    `<meta name="twitter:description" content="${escapeHtml(description)}"`
+  )
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"/i,
+    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}"`
+  )
+
+  return html
+}
+
+/**
+ * SEO: resuelve %SITE_URL% en index.html, emite sitemap.xml + robots.txt y
+ * prerenderiza rutas estáticas HTML para cada colección en dist/coleccion/${slug}/index.html.
  */
 function seoPlugin() {
+  let outDir = 'dist'
+  let rootDir = process.cwd()
+
   return {
     name: 'perle-noire-seo',
+
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir || 'dist')
+      rootDir = config.root
+    },
 
     buildStart() {
       validateCollections(collectionsData)
@@ -87,6 +211,35 @@ function seoPlugin() {
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
       })
+    },
+
+    closeBundle() {
+      validateCollections(collectionsData)
+      const site = resolveSiteUrl()
+      const indexPath = resolve(outDir, 'index.html')
+
+      if (!existsSync(indexPath)) {
+        return
+      }
+
+      const indexHtml = readFileSync(indexPath, 'utf-8')
+      const manifestPath = resolve(rootDir, 'src/data/images.manifest.json')
+      let manifest = null
+      if (existsSync(manifestPath)) {
+        try {
+          manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'))
+        } catch (e) {
+          console.warn('[perle-noire-seo] Could not parse images.manifest.json:', e.message)
+        }
+      }
+
+      for (const collection of collectionsData) {
+        const collectionHtml = prerenderCollectionHtml(indexHtml, collection, site, manifest)
+        const targetDir = resolve(outDir, 'coleccion', collection.slug)
+        const targetPath = resolve(targetDir, 'index.html')
+        mkdirSync(targetDir, { recursive: true })
+        writeFileSync(targetPath, collectionHtml, 'utf-8')
+      }
     },
   }
 }

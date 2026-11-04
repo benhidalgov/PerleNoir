@@ -9,7 +9,7 @@ import { GradualLaceDivider } from '../components/LaceDivider';
 import { usePageMeta } from '../lib/meta';
 
 export default function HomePage() {
-  // Al volver de una colección, restaura el título y la descripción de portada
+  // Al volver de una colección, restaura metadatos SEO y Open Graph de portada
   usePageMeta();
 
   return (

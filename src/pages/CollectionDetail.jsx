@@ -16,10 +16,21 @@ export default function CollectionDetail() {
   const { slug } = useParams();
   const collection = getCollectionBySlug(slug);
 
-  // Título y descripción propios de la colección (Google ejecuta el JS)
+  // Título y metadatos propios de la colección
   usePageMeta(
-    collection ? collection.title : 'Colección no encontrada',
-    collection ? `${collection.title} — ${collection.subtitle}` : undefined
+    collection
+      ? {
+          title: collection.title,
+          description: collection.subtitle
+            ? `${collection.title} — ${collection.subtitle}`
+            : collection.description,
+          canonical: `/coleccion/${collection.slug}`,
+          image: collection.coverImage,
+          url: `/coleccion/${collection.slug}`,
+        }
+      : {
+          title: 'Colección no encontrada',
+        }
   );
 
   // Visor de imágenes: null = cerrado
