@@ -130,6 +130,14 @@
         linear-gradient(135deg, #2d2c2f 0%, #473442 70%, #473442 100%);
 }
 
+/* Modo Vigilia: la isla pastel, misma paleta TCX que la página de Amuleto */
+[data-theme='light'] .project-card__image--amuleto {
+    background:
+        radial-gradient(ellipse at 28% 18%, rgba(175, 164, 206, 0.75) 0%, transparent 62%),
+        radial-gradient(ellipse at 78% 88%, rgba(247, 202, 201, 0.85) 0%, transparent 60%),
+        linear-gradient(135deg, #f4f5f0 0%, #f7cac9 70%, #f7cac9 100%);
+}
+
 /* ---- Overlay ---- */
 .project-card__overlay {
     position: absolute;
