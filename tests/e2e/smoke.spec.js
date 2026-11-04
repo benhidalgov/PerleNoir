@@ -1,0 +1,157 @@
+import { test, expect } from '@playwright/test';
+
+// Las intros cubren la página una vez por sesión; los smoke tests no las
+// necesitan y esperar 1,8 s por test solo suma ruido. El test de reduced
+// motion las limpia para comprobar que igualmente se omiten.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('perle-noire-entrada', '1');
+    sessionStorage.setItem('perle-noire-amuleto-intro', '1');
+  });
+});
+
+test.describe('routes', () => {
+  test('home renders with default metadata', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page).toHaveTitle('Perle Noire | Diseño de Vestuario');
+    await expect(page.locator('main#contenido')).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /^https?:\/\/[^/]+\/$/
+    );
+  });
+
+  test('collection page renders with its own metadata', async ({ page }) => {
+    await page.goto('/coleccion/umbral-de-lucidez');
+
+    await expect(page.getByRole('heading', { name: 'Umbral de Lucidez' })).toBeVisible();
+    await expect(page).toHaveTitle('Perle Noire | Umbral de Lucidez');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/coleccion\/umbral-de-lucidez$/
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      'Perle Noire | Umbral de Lucidez'
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      /\/coleccion\/umbral-de-lucidez$/
+    );
+    await expect(page.locator('.collection-gallery__open')).toHaveCount(9);
+  });
+
+  test('unknown route shows the 404 page', async ({ page }) => {
+    await page.goto('/ruta-inexistente');
+
+    await expect(page.getByRole('heading', { name: /Esta página se perdió/ })).toBeVisible();
+    await expect(page).toHaveTitle('Perle Noire | Página no encontrada');
+  });
+});
+
+test.describe('hash navigation', () => {
+  test('deep link with hash scrolls to the section', async ({ page }) => {
+    await page.goto('/#sobre-mi');
+
+    await expect(page).toHaveURL(/#sobre-mi$/);
+    await expect(page.locator('#sobre-mi')).toBeInViewport();
+  });
+
+  test('navbar link scrolls to a section', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('link', { name: 'Contacto', exact: true }).first().click();
+
+    await expect(page.locator('#contacto')).toBeInViewport();
+  });
+});
+
+test.describe('mobile navigation', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('moves focus in, traps Tab, closes with Escape and restores focus', async ({ page }) => {
+    await page.goto('/');
+
+    const toggle = page.locator('.navbar__toggle');
+    const menu = page.locator('#navbar-mobile-menu');
+    const links = menu.getByRole('link');
+
+    await toggle.click();
+    await expect(menu).toHaveClass(/navbar__mobile-menu--open/);
+    await expect(links.first()).toBeFocused();
+
+    // Recorre los 4 enlaces y cae en el botón (primer elemento de la trampa).
+    for (let i = 0; i < 4; i += 1) await page.keyboard.press('Tab');
+    await expect(toggle).toBeFocused();
+
+    // Desde el botón, Tab vuelve al primer enlace: no se escapa al fondo.
+    await page.keyboard.press('Tab');
+    await expect(links.first()).toBeFocused();
+
+    // Shift+Tab desde el botón salta al último enlace.
+    await toggle.focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(links.last()).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(menu).not.toHaveClass(/navbar__mobile-menu--open/);
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+test.describe('lightbox', () => {
+  test('opens on the close button, traps Tab, steps and restores focus', async ({ page }) => {
+    await page.goto('/coleccion/umbral-de-lucidez');
+
+    const thumbnail = page.locator('.collection-gallery__open').first();
+    await thumbnail.click();
+
+    const dialog = page.getByRole('dialog');
+    const close = page.getByRole('button', { name: 'Cerrar visor' });
+    const prev = page.getByRole('button', { name: 'Imagen anterior' });
+    const next = page.getByRole('button', { name: 'Imagen siguiente' });
+
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-label', /Imagen 1 de 9/);
+    await expect(close).toBeFocused();
+
+    await page.keyboard.press('Tab');
+    await expect(prev).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(next).toBeFocused();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog).toHaveAttribute('aria-label', /Imagen 2 de 9/);
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(thumbnail).toBeFocused();
+  });
+});
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('skips decorative intros and leaves content interactive', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.clear());
+
+    await page.goto('/');
+    await expect(page.locator('.entrance')).toHaveCount(0);
+    await expect(page.locator('main#contenido')).toBeVisible();
+    const hasInertAncestor = await page
+      .locator('main#contenido')
+      .evaluate((el) => Boolean(el.closest('[inert]')));
+    expect(hasInertAncestor).toBe(false);
+
+    await page.goto('/coleccion/amuleto');
+    await expect(page.locator('.amuleto-intro')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Amuleto' })).toBeVisible();
+  });
+});

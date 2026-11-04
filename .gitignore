@@ -25,3 +25,8 @@ dist-ssr
 
 # Superpowers scratch and sdd
 .superpowers/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
