@@ -43,6 +43,32 @@
   font-display: swap;
 }
 
+/* Colección Amuleto: Belleza (títulos) + Montserrat (cuerpo).
+   Montserrat es variable: un archivo cubre 300–500. */
+@font-face {
+  font-family: 'Belleza';
+  src: url('./assets/fonts/belleza-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./assets/fonts/montserrat-latin-normal.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./assets/fonts/montserrat-latin-italic.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* CSS Custom Properties */
 :root {
   /* Brand Colors — base: grafito, vino y ciruela + acentos en blanco */

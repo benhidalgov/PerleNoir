@@ -388,6 +388,13 @@
   --color-red: #f7cac9;                /* Rose Quartz — bordes, tags, foco */
   --color-red-rgb: 247, 202, 201;
   --color-red-text: #f7cac9;
+  /* Tipografía propia: Belleza en títulos, Montserrat en cuerpo.
+     La plantilla ya lee estas dos variables en todos sus elementos.
+     font-family se redeclara acá porque body resuelve --font-body fuera
+     del scope y los hijos heredarían Inter. */
+  --font-heading: 'Belleza', 'Bilment', Georgia, serif;
+  --font-body: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
 }
 
 /* Niebla: el único movimiento de la página, lenta y en una sola dirección */
