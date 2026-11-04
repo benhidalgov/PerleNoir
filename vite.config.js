@@ -1,10 +1,36 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import collectionsData from './src/data/collections.data.js'
 
-const ROOT = dirname(fileURLToPath(import.meta.url))
+/**
+ * Validates that every collection has a unique kebab-case slug.
+ */
+function validateCollections(collections) {
+  if (!Array.isArray(collections) || collections.length === 0) {
+    throw new Error('[perle-noire-seo] collectionsData must be a non-empty array')
+  }
+
+  const slugRegex = /^[a-z0-9-]+$/
+  const seenSlugs = new Set()
+
+  for (const collection of collections) {
+    const slug = collection?.slug
+    if (typeof slug !== 'string' || !slug.trim()) {
+      throw new Error(`[perle-noire-seo] Collection is missing a valid slug: ${JSON.stringify(collection)}`)
+    }
+    if (!slugRegex.test(slug)) {
+      throw new Error(
+        `[perle-noire-seo] Invalid slug "${slug}". Slugs must be non-empty kebab-case strings matching /^[a-z0-9-]+$/`
+      )
+    }
+    if (seenSlugs.has(slug)) {
+      throw new Error(`[perle-noire-seo] Duplicate slug found: "${slug}"`)
+    }
+    seenSlugs.add(slug)
+  }
+
+  return collections
+}
 
 /**
  * URL pública del sitio, sin barra final. Fija en el dominio canónico de
@@ -19,23 +45,24 @@ function resolveSiteUrl() {
 
 /**
  * SEO: resuelve %SITE_URL% en index.html y emite sitemap.xml + robots.txt con
- * las rutas reales (portada + una por colección, leídas del manifiesto de
- * imágenes para no duplicar la lista de slugs).
+ * las rutas reales (portada + una por colección, leídas de collections.data.js).
  */
 function seoPlugin() {
   return {
     name: 'perle-noire-seo',
+
+    buildStart() {
+      validateCollections(collectionsData)
+    },
 
     transformIndexHtml(html) {
       return html.replaceAll('%SITE_URL%', resolveSiteUrl())
     },
 
     generateBundle() {
+      validateCollections(collectionsData)
       const site = resolveSiteUrl()
-      // Los slugs salen de collections.js (la fuente de las rutas), no del
-      // manifiesto de imágenes: una colección sin fotos sigue siendo una URL.
-      const source = readFileSync(join(ROOT, 'src', 'data', 'collections.js'), 'utf8')
-      const slugs = [...source.matchAll(/^\s*slug:\s*'([^']+)'/gm)].map((m) => m[1])
+      const slugs = collectionsData.map((c) => c.slug)
 
       this.emitFile({
         type: 'asset',
