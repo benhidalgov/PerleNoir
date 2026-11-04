@@ -98,9 +98,7 @@ const collections = [
     title: 'Amuleto',
     subtitle: 'Lo que se lleva cerca para no perderse',
     description:
-      'Colección en preparación. Una pieza pensada como talismán: ' +
-      'detalle, materia y recuerdo guardados contra el cuerpo. ' +
-      'El texto final se define junto a la dirección de arte.',
+      'Colección en preparación. ',
     tag: 'Colección 2026',
     year: '2026',
     // Tema propio de la colección: agrega collection-detail--<theme> en la

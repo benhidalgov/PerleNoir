@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
-export const DEFAULT_TITLE = 'Perle Noire — Diseño de Vestuario';
+export const DEFAULT_TITLE = 'Perle Noire | Diseño de Vestuario';
 export const DEFAULT_DESCRIPTION =
-  'Perle Noire — Portafolio de Diseño de Vestuario. Moda alternativa, delicada y expresiva.';
+  'Perle Noire, portafolio de diseño de vestuario: moda alternativa, delicada y expresiva. Colecciones como Umbral de Lucidez y Amuleto, manifiesto y contacto.';
 
 /**
  * Título y descripción por ruta, sin dependencias.
@@ -13,7 +13,7 @@ export const DEFAULT_DESCRIPTION =
  */
 export function usePageMeta(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} — Perle Noire` : DEFAULT_TITLE;
+    document.title = title ? `Perle Noire | ${title}` : DEFAULT_TITLE;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', description || DEFAULT_DESCRIPTION);

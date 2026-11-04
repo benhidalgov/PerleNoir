@@ -7,14 +7,14 @@ import { fileURLToPath } from 'node:url'
 const ROOT = dirname(fileURLToPath(import.meta.url))
 
 /**
- * URL pública del sitio, sin barra final. En Vercel la inyecta la plataforma;
- * en local se fuerza con VITE_SITE_URL.
+ * URL pública del sitio, sin barra final. Fija en el dominio canónico de
+ * producción: en Vercel los env de la plataforma apuntan al dominio raíz
+ * (perlenoire.cl, que redirige 308 a www) y el canonical saldría mal.
+ * VITE_SITE_URL sirve para sobreescribir en local o en un preview.
  */
 function resolveSiteUrl() {
   if (process.env.VITE_SITE_URL) return process.env.VITE_SITE_URL.replace(/\/+$/, '')
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
-  return ''
+  return 'https://www.perlenoire.cl'
 }
 
 /**
@@ -27,38 +27,21 @@ function seoPlugin() {
     name: 'perle-noire-seo',
 
     transformIndexHtml(html) {
-      const site = resolveSiteUrl()
-      let out = html.replaceAll('%SITE_URL%', site)
-      if (!site) {
-        // Sin dominio configurado no hay URL absoluta: estas dos no aportan
-        out = out
-          .replace(/^\s*<link rel="canonical".*$\n?/m, '')
-          .replace(/^\s*<meta property="og:url".*$\n?/m, '')
-      }
-      return out
+      return html.replaceAll('%SITE_URL%', resolveSiteUrl())
     },
 
     generateBundle() {
       const site = resolveSiteUrl()
-      const manifest = JSON.parse(
-        readFileSync(join(ROOT, 'src', 'data', 'images.manifest.json'), 'utf8')
-      )
-      const slugs = Object.keys(manifest.collections ?? {})
+      // Los slugs salen de collections.js (la fuente de las rutas), no del
+      // manifiesto de imágenes: una colección sin fotos sigue siendo una URL.
+      const source = readFileSync(join(ROOT, 'src', 'data', 'collections.js'), 'utf8')
+      const slugs = [...source.matchAll(/^\s*slug:\s*'([^']+)'/gm)].map((m) => m[1])
 
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: site
-          ? `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
-          : 'User-agent: *\nAllow: /\n',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
       })
-
-      if (!site) {
-        this.warn(
-          'Sin VITE_SITE_URL ni VERCEL_PROJECT_PRODUCTION_URL: no se genera sitemap.xml porque necesita URLs absolutas.'
-        )
-        return
-      }
 
       const urls = [
         { path: '/', priority: '1.0' },
