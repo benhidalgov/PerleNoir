@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    Collection Detail Page — Dark Aesthetic
    ========================================== */
 
@@ -397,28 +397,45 @@
   font-family: var(--font-body);
 }
 
-/* Niebla: el único movimiento de la página, lenta y en una sola dirección */
+/* Sin retícula 45° en Amuleto: la identidad visual es la niebla, no la rejilla */
+.collection-detail--amuleto .collection-hero::before {
+  background: none;
+}
+
+/* Niebla: el único movimiento de la página, lenta y cayendo desde arriba.
+   Rose Quartz arranca en la parte superior-centro; Lavender en la esquina
+   superior-izquierda. La animación las desplaza suavemente hacia abajo. */
 .collection-detail--amuleto .collection-hero::after {
   background:
-    radial-gradient(ellipse at 50% 95%, rgba(247, 202, 201, 0.32) 0%, transparent 58%),
-    radial-gradient(ellipse at 18% 5%, rgba(175, 164, 206, 0.38) 0%, transparent 55%);
-  background-position: 50% 95%, 18% 5%;
+    radial-gradient(ellipse at 50% 5%, rgba(247, 202, 201, 0.32) 0%, transparent 58%),
+    radial-gradient(ellipse at 18% 0%, rgba(175, 164, 206, 0.38) 0%, transparent 55%);
+  background-position: 50% 5%, 18% 0%;
   animation: amuleto-fog 24s ease-in-out infinite alternate;
 }
 
 @keyframes amuleto-fog {
   from {
-    background-position: 50% 95%, 18% 5%;
+    background-position: 50% 5%, 18% 0%;
   }
   to {
-    background-position: 58% 88%, 26% 12%;
+    background-position: 58% 14%, 26% 10%;
   }
 }
 
-/* Título dentro de la niebla: glow difuminado, sin movimiento.
+/* Respeta prefers-reduced-motion: la niebla queda estática */
+@media (prefers-reduced-motion: reduce) {
+  .collection-detail--amuleto .collection-hero::after {
+    animation: none;
+  }
+}
+
+/* Título dentro de la niebla: glow difuminado.
    Amuleto se *graba*: inscripción en versalitas con tracking ancho, a propósito
    distinta del title-case de Umbral. El text-indent compensa el espacio fantasma
-   que deja el tracking a la derecha del último carácter (centrado óptico). */
+   que deja el tracking a la derecha del último carácter (centrado óptico).
+   Y se resuelve: entra desenfocado (blur 10px → 0), un recuerdo que se acomoda.
+   Solo filter — la opacidad la maneja framer. Delay 0.2s = delay del animate.
+   prefers-reduced-motion aplana la animación y queda nítido al tiro. */
 .collection-detail--amuleto .collection-hero__title {
   text-transform: uppercase;
   letter-spacing: 0.22em;
@@ -427,6 +444,16 @@
   text-shadow:
     0 0 26px rgba(175, 164, 206, 0.5),
     0 0 70px rgba(247, 202, 201, 0.28);
+  animation: amuleto-focus 1.4s ease-out 0.2s both;
+}
+
+@keyframes amuleto-focus {
+  from {
+    filter: blur(10px);
+  }
+  to {
+    filter: blur(0);
+  }
 }
 
 /* ---- Modo Vigilia (light): la isla pastel, misma paleta TCX ---- */

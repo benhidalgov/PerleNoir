@@ -30,6 +30,31 @@
   filter: drop-shadow(0px 4px 8px rgba(var(--color-red-rgb), 0.4));
 }
 
+/* Amuleto: el nudo Pan Chang con la paleta TCX de la colección.
+   El cursor vive fuera del scope collection-detail, así que lleva sus propios
+   valores (Lavender en reposo, Rose Quartz en hover) en vez de las variables
+   de la casa. */
+.victorian-heart--amuleto {
+  color: #afa4ce;
+  /* El glow del SVG lee var(--color-red): lo dejamos en Rose Quartz */
+  --color-red: #f7cac9;
+  --color-red-rgb: 247, 202, 201;
+}
+
+.victorian-heart--amuleto.victorian-heart--hover {
+  color: #f7cac9;
+  filter: drop-shadow(0px 4px 8px rgba(247, 202, 201, 0.4));
+}
+
+[data-theme="light"] .victorian-heart--amuleto {
+  color: #7a6ca3; /* Lavender oscurecido: sobre pastel el original no contrasta */
+}
+
+[data-theme="light"] .victorian-heart--amuleto.victorian-heart--hover {
+  color: #d98d8a; /* Rose Quartz oscurecido, mismo motivo */
+  filter: drop-shadow(0px 4px 8px rgba(247, 202, 201, 0.3));
+}
+
 [data-theme="light"] .victorian-heart {
   filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.15));
 }
