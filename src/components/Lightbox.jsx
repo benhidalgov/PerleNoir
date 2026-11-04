@@ -28,6 +28,17 @@ export default function Lightbox({ images, index, onClose, onStep }) {
   const closeRef = useRef(null);
   const image = images[index];
 
+  // El efecto de abajo se monta una sola vez: si dependiera de los callbacks,
+  // cada paso de imagen lo reiniciaría, robaría el foco otra vez y guardaría
+  // como "disparador" el botón del visor en lugar de la miniatura.
+  const onCloseRef = useRef(onClose);
+  const onStepRef = useRef(onStep);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+    onStepRef.current = onStep;
+  }, [onClose, onStep]);
+
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     closeRef.current?.focus();
@@ -37,15 +48,15 @@ export default function Lightbox({ images, index, onClose, onStep }) {
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key === 'ArrowRight') {
-        onStep(1);
+        onStepRef.current(1);
         return;
       }
       if (event.key === 'ArrowLeft') {
-        onStep(-1);
+        onStepRef.current(-1);
         return;
       }
       if (event.key !== 'Tab') return;
@@ -70,9 +81,15 @@ export default function Lightbox({ images, index, onClose, onStep }) {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = overflow;
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+      // El fondo sigue `inert` hasta que React termina de desmontar el visor:
+      // restaurar el foco en el siguiente frame garantiza que ya sea enfocable.
+      requestAnimationFrame(() => {
+        if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+          previouslyFocused.focus();
+        }
+      });
     };
-  }, [onClose, onStep]);
+  }, []);
 
   if (!image) return null;
 
