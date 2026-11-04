@@ -21,3 +21,8 @@ export const THEME_COLORS = {
 // el LCP alrededor de 2,2 s.
 export const ENTRANCE_STORAGE_KEY = "perle-noire-entrada";
 export const ENTRANCE_DURATION_MS = 1800;
+
+// Intro de Amuleto: una vez por sesión, nunca con prefers-reduced-motion.
+// Reemplaza la telaraña en /coleccion/amuleto.
+export const AMULETO_INTRO_STORAGE_KEY = "perle-noire-amuleto-intro";
+export const AMULETO_INTRO_DURATION_MS = 2700;

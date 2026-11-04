@@ -462,6 +462,8 @@
    Solo Amuleto; el resto de colecciones no renderiza este SVG. */
 .collection-detail--amuleto .amuleto-knot {
   display: block;
+  width: 54px;
+  height: 54px;
   margin-top: var(--space-md);
   color: var(--color-gold-light);
   filter: drop-shadow(0 0 12px rgba(175, 164, 206, 0.45));
