@@ -1,6 +1,6 @@
 # Pendientes — Perle Noire
 
-Actualizado: 04-11-2026
+Actualizado: 04-11-2026 (tipografía Amuleto aplicada)
 
 ## Colección Amuleto — hecho
 
@@ -43,15 +43,17 @@ Todo revisado por CDP (sin dependencias), oscuro y claro:
 
 ## Pendientes de producto
 
-- **Copy final de Amuleto**: descripción, subtítulo, tag y año (ahora es texto
-  provisorio "Colección en preparación").
-- **Imágenes**: dropear originales en `raw/collections/amuleto/`, correr
+- **Copy final de Amuleto**: **decidido 04-11: se mantiene el provisorio**
+  hasta que haya imágenes.
+- **Imágenes**: **confirmado 04-11: todavía no hay fotos**. Cuando existan:
+  dropear originales en `raw/collections/amuleto/`, correr
   `node scripts/optimize-images.mjs`, completar `coverFile` e `images` en
   `src/data/collections.js`.
 - **Créditos**: agregar cuando existan (`credits: []` oculta la sección).
-- **Decisión de diseño posterior** (el usuario dijo "indagaremos en diseño"):
-  tipografía/tratamiento propio de Amuleto si se quiere ir más allá del tema
-  de color.
+- **Tipografía propia de Amuleto**: **hecho 04-11** — título en inscripción
+  versalitas (`AMULETO`, `text-transform: uppercase`, `letter-spacing: 0.22em`
+  + `text-indent` compensatorio), glow conservado, verificado dark/light/mobile
+  (commit `fae0e57`).
 
 ## Infra / repo
 
