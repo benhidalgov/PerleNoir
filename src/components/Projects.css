@@ -130,6 +130,29 @@
         linear-gradient(135deg, #2d2c2f 0%, #473442 70%, #473442 100%);
 }
 
+.project-card__image--placeholder {
+    position: relative;
+}
+
+/* Amuleto sin fotos todavía: el nudo Pan Chang hace de imagen de portada. */
+.project-card__knot {
+    position: absolute;
+    top: 50%;
+    left: 64%;
+    width: clamp(120px, 26%, 260px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    color: #f7cac9;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 24px rgba(175, 164, 206, 0.45));
+    pointer-events: none;
+}
+
+[data-theme='light'] .project-card__knot {
+    color: #473442;
+    filter: drop-shadow(0 0 20px rgba(71, 52, 66, 0.25));
+}
+
 /* Modo Vigilia: la isla pastel, misma paleta TCX que la página de Amuleto */
 [data-theme='light'] .project-card__image--amuleto {
     background:

@@ -16,6 +16,12 @@ export default function CollectionDetail() {
   const { slug } = useParams();
   const collection = getCollectionBySlug(slug);
 
+  // Ficha del look: los datos técnicos viven en la colección.
+  const lookMeta = {
+    techniques: collection?.details?.find((item) => item.label === 'Técnicas')?.value,
+    materials: collection?.details?.find((item) => item.label === 'Materiales')?.value,
+  };
+
   // Título y metadatos propios de la colección
   usePageMeta(
     collection
@@ -222,6 +228,9 @@ export default function CollectionDetail() {
                       alt={image.alt}
                     />
                   </button>
+                  <span className="collection-gallery__index" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   {image.caption && (
                     <m.figcaption className="collection-gallery__caption">
                       {image.caption}
@@ -269,6 +278,7 @@ export default function CollectionDetail() {
             key="lightbox"
             images={collection.images}
             index={lightboxIndex}
+            meta={lookMeta}
             onClose={closeLightbox}
             onStep={stepLightbox}
           />

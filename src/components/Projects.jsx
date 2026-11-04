@@ -3,6 +3,7 @@ import { m } from 'framer-motion';
 import { EASE, stagger } from '../lib/motion';
 import { getCollections } from '../data/collections';
 import ProgressiveImage from './ProgressiveImage';
+import PanChangKnot from './PanChangKnot';
 import './Projects.css';
 
 const collections = getCollections();
@@ -69,7 +70,7 @@ export default function Projects() {
                   />
                 ) : (
                   <div
-                    className={`project-card__image${
+                    className={`project-card__image project-card__image--placeholder${
                       collection.theme ? ` project-card__image--${collection.theme}` : ''
                     }`}
                     // Sin tema propio, el gradiente de reserva es de la casa
@@ -80,7 +81,12 @@ export default function Projects() {
                             background: `linear-gradient(${135 + i * 20}deg, var(--color-burgundy-dark) 0%, var(--color-burgundy) ${40 + i * 10}%, var(--color-burgundy-light) 100%)`,
                           }
                     }
-                  />
+                  >
+                    {/* Amuleto aún no tiene fotos: el nudo es su imagen. */}
+                    {collection.theme === 'amuleto' && (
+                      <PanChangKnot className="project-card__knot" />
+                    )}
+                  </div>
                 )}
                 <div className={`project-card__overlay ${isFeatured ? 'project-card__overlay--visible' : ''}`}>
                   <span className="project-card__tag">{collection.tag}</span>

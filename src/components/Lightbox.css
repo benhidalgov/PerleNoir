@@ -27,23 +27,103 @@
   max-height: 100%;
 }
 
-.lightbox__image {
+.lightbox__stage {
+  display: flex;
   max-width: 100%;
-  max-height: min(78vh, 900px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  max-height: min(68vh, 820px);
+  overflow: hidden;
   border-radius: 6px;
   background-color: rgba(var(--color-burgundy-rgb), 0.35);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
+.lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: min(68vh, 820px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+
+/* El detalle amplía sobre el punto de interés de cada foto, sin cambiar el
+   tamaño del escenario (el stage recorta). */
+.lightbox__image--detail {
+  transform: scale(1.9);
+}
+
+/* ---- Ficha del look ---- */
+.lightbox__ficha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: min(52ch, 100%);
+  text-align: center;
+}
+
+.lightbox__look {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--color-gold-light);
+}
+
 .lightbox__caption {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 300;
   letter-spacing: 0.03em;
-  text-align: center;
   color: rgba(var(--color-offwhite-rgb), 0.75);
+}
+
+.lightbox__specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.2rem;
+  margin-top: 0.15rem;
+}
+
+.lightbox__specs div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.lightbox__specs dt {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(var(--color-offwhite-rgb), 0.5);
+}
+
+.lightbox__specs dd {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: rgba(var(--color-offwhite-rgb), 0.9);
+}
+
+.lightbox__detail-toggle {
+  margin-top: 0.15rem;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-red-text);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lightbox__detail-toggle:hover {
+  color: var(--color-offwhite);
+}
+
+.lightbox__detail-toggle:focus-visible {
+  outline: 2px solid var(--color-red-text);
+  outline-offset: 4px;
 }
 
 /* ---- Controles ---- */
@@ -95,16 +175,6 @@
   right: var(--space-md);
 }
 
-.lightbox__counter {
-  position: fixed;
-  bottom: var(--space-md);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  color: rgba(var(--color-offwhite-rgb), 0.6);
-}
-
 /* ---- Tema claro (Vigilia) ---- */
 [data-theme="light"] .lightbox {
   background-color: rgba(250, 248, 246, 0.95);
@@ -119,10 +189,6 @@
   color: var(--color-offwhite);
   border-color: rgba(var(--color-red-rgb), 0.3);
   background-color: rgba(255, 255, 255, 0.7);
-}
-
-[data-theme="light"] .lightbox__counter {
-  color: rgba(var(--color-offwhite-rgb), 0.6);
 }
 
 /* ---- Responsive ---- */
@@ -141,7 +207,14 @@
     right: var(--space-xs);
   }
 
+  .lightbox__stage,
   .lightbox__image {
-    max-height: 70vh;
+    max-height: min(58vh, 620px);
+  }
+
+  .lightbox__specs {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
   }
 }

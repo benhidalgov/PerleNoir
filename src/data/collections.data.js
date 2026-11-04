@@ -28,11 +28,14 @@ export const collectionsData = [
         file: 'SESION-02-21',
         alt: 'Corsé burgundy con mangas de encaje negro y lazo',
         caption: 'Corsé estructurado con encaje negro',
+        // Punto de la foto que se amplía al pedir "Ver detalle" en el visor.
+        detailFocus: '50% 58%',
       },
       {
         file: 'SESION-02-22 (1)',
         alt: 'Vestido burgundy con encaje, sentada en contemplación',
         caption: 'Silueta envolvente con capas de tul',
+        detailFocus: '50% 62%',
       },
       {
         file: 'SESION-02-26',
@@ -43,16 +46,19 @@ export const collectionsData = [
         file: 'SESION-02-14',
         alt: 'Modelo con cabello rosa, tocado de encaje negro y collar de perlas',
         caption: 'Tocado de encaje con perlas artesanales',
+        detailFocus: '50% 30%',
       },
       {
         file: 'SESION-02-19',
         alt: 'Modelo con cabello rosa mirando a cámara, collar de perlas',
         caption: 'La dulzura dentro de la penumbra',
+        detailFocus: '50% 32%',
       },
       {
         file: 'SESION-02-24',
         alt: 'Corsé burgundy con falda de capas y lazo en cabeza',
         caption: 'Construcción artesanal con detalle de lazo',
+        detailFocus: '50% 55%',
       },
       {
         file: 'SESION-02-36',
@@ -68,6 +74,7 @@ export const collectionsData = [
         file: 'SESION-02-7',
         alt: 'Detalle de corsé burgundy con blusa de encaje',
         caption: 'Detalle de textura y estructura',
+        detailFocus: '50% 50%',
       },
     ],
     details: [

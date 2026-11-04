@@ -20,6 +20,8 @@ test.describe('routes', () => {
       'href',
       /^https?:\/\/[^/]+\/$/
     );
+    // Amuleto todavía no tiene fotos: la tarjeta muestra el nudo Pan Chang.
+    await expect(page.locator('.project-card__knot')).toHaveCount(1);
   });
 
   test('collection page renders with its own metadata', async ({ page }) => {
@@ -40,6 +42,7 @@ test.describe('routes', () => {
       /\/coleccion\/umbral-de-lucidez$/
     );
     await expect(page.locator('.collection-gallery__open')).toHaveCount(9);
+    await expect(page.locator('.collection-gallery__index')).toHaveCount(9);
   });
 
   test('unknown route shows the 404 page', async ({ page }) => {
@@ -112,23 +115,44 @@ test.describe('lightbox', () => {
     const close = page.getByRole('button', { name: 'Cerrar visor' });
     const prev = page.getByRole('button', { name: 'Imagen anterior' });
     const next = page.getByRole('button', { name: 'Imagen siguiente' });
+    const detailToggle = page.locator('.lightbox__detail-toggle');
+    const image = page.locator('.lightbox__image');
 
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute('aria-label', /Imagen 1 de 9/);
     await expect(close).toBeFocused();
 
+    // Ficha del look con los datos técnicos de la colección.
+    await expect(page.locator('.lightbox__look')).toHaveText(/Look 01\s*\/\s*09/);
+    await expect(page.locator('.lightbox__caption')).toHaveText(
+      'Corsé estructurado con encaje negro'
+    );
+    await expect(page.locator('.lightbox__specs')).toContainText('Técnica');
+    await expect(page.locator('.lightbox__specs')).toContainText('Materiales');
+
+    // Orden de foco: detalle, cerrar, anterior, siguiente (el detalle va en la ficha).
     await page.keyboard.press('Tab');
     await expect(prev).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(next).toBeFocused();
     await page.keyboard.press('Tab');
+    await expect(detailToggle).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(close).toBeFocused();
-
+    await page.keyboard.press('Shift+Tab');
+    await expect(detailToggle).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(next).toBeFocused();
 
+    // El detalle amplía la foto y se apaga al cambiar de look.
+    await detailToggle.click();
+    await expect(detailToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(detailToggle).toHaveText('Vista completa');
+    await expect(image).toHaveClass(/lightbox__image--detail/);
+
     await page.keyboard.press('ArrowRight');
     await expect(dialog).toHaveAttribute('aria-label', /Imagen 2 de 9/);
+    await expect(image).not.toHaveClass(/lightbox__image--detail/);
 
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);

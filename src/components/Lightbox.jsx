@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m } from 'framer-motion';
 import { EASE } from '../lib/motion';
 import './Lightbox.css';
@@ -20,13 +20,18 @@ const ChevronIcon = ({ dir }) => (
  * Visor de imágenes a pantalla completa.
  *
  * - Teclado: ← / → para navegar, Esc para cerrar, Tab queda atrapado dentro.
+ * - Ficha del look: número, caption, técnica y materiales de la colección.
+ * - "Ver detalle" amplía la foto sobre el punto de interés de cada imagen.
  * - Bloquea el scroll del fondo y devuelve el foco al elemento que lo abrió.
  * - Clic en el fondo cierra; clic en la foto no.
  */
-export default function Lightbox({ images, index, onClose, onStep }) {
+export default function Lightbox({ images, index, onClose, onStep, meta }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  // Índice con detalle ampliado: al navegar a otro look vuelve a vista completa.
+  const [detailIndex, setDetailIndex] = useState(null);
   const image = images[index];
+  const detail = detailIndex === index;
 
   // El efecto de abajo se monta una sola vez: si dependiera de los callbacks,
   // cada paso de imagen lo reiniciaría, robaría el foco otra vez y guardaría
@@ -114,19 +119,51 @@ export default function Lightbox({ images, index, onClose, onStep }) {
         transition={{ duration: 0.3, ease: EASE }}
         onClick={(event) => event.stopPropagation()}
       >
-        <img
-          className="lightbox__image"
-          src={image.src}
-          srcSet={image.srcSet}
-          sizes="100vw"
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          decoding="async"
-        />
-        {image.caption && (
-          <figcaption className="lightbox__caption">{image.caption}</figcaption>
-        )}
+        <div className="lightbox__stage">
+          <img
+            className={`lightbox__image${detail ? ' lightbox__image--detail' : ''}`}
+            style={{ transformOrigin: image.detailFocus || '50% 50%' }}
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes="100vw"
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            decoding="async"
+          />
+        </div>
+        <figcaption className="lightbox__ficha">
+          <p className="lightbox__look">
+            Look {String(index + 1).padStart(2, '0')}
+            <span aria-hidden="true"> / </span>
+            {String(images.length).padStart(2, '0')}
+          </p>
+          {image.caption && <p className="lightbox__caption">{image.caption}</p>}
+          {(meta?.techniques || meta?.materials) && (
+            <dl className="lightbox__specs">
+              {meta.techniques && (
+                <div>
+                  <dt>Técnica</dt>
+                  <dd>{meta.techniques}</dd>
+                </div>
+              )}
+              {meta.materials && (
+                <div>
+                  <dt>Materiales</dt>
+                  <dd>{meta.materials}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+          <button
+            type="button"
+            className="lightbox__detail-toggle"
+            aria-pressed={detail}
+            onClick={() => setDetailIndex(detail ? null : index)}
+          >
+            {detail ? 'Vista completa' : 'Ver detalle'}
+          </button>
+        </figcaption>
       </m.figure>
 
       <button
@@ -165,10 +202,6 @@ export default function Lightbox({ images, index, onClose, onStep }) {
           </button>
         </>
       )}
-
-      <span className="lightbox__counter" aria-hidden="true">
-        {index + 1} / {images.length}
-      </span>
     </m.div>
   );
 }
