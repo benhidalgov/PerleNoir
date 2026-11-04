@@ -408,8 +408,15 @@
   }
 }
 
-/* Título dentro de la niebla: glow difuminado, sin movimiento */
+/* Título dentro de la niebla: glow difuminado, sin movimiento.
+   Amuleto se *graba*: inscripción en versalitas con tracking ancho, a propósito
+   distinta del title-case de Umbral. El text-indent compensa el espacio fantasma
+   que deja el tracking a la derecha del último carácter (centrado óptico). */
 .collection-detail--amuleto .collection-hero__title {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
   text-shadow:
     0 0 26px rgba(175, 164, 206, 0.5),
     0 0 70px rgba(247, 202, 201, 0.28);
