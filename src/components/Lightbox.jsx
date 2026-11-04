@@ -51,7 +51,7 @@ export default function Lightbox({ images, index, onClose, onStep }) {
       if (event.key !== 'Tab') return;
 
       // Trampa de foco: el diálogo es modal
-      const focusables = dialogRef.current?.querySelectorAll('button');
+      const focusables = dialogRef.current?.querySelectorAll('button:not([disabled])');
       if (!focusables?.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
@@ -78,6 +78,7 @@ export default function Lightbox({ images, index, onClose, onStep }) {
 
   return (
     <m.div
+      ref={dialogRef}
       className="lightbox"
       role="dialog"
       aria-modal="true"
@@ -89,7 +90,6 @@ export default function Lightbox({ images, index, onClose, onStep }) {
       onClick={onClose}
     >
       <m.figure
-        ref={dialogRef}
         className="lightbox__frame"
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}

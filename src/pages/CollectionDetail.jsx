@@ -64,12 +64,13 @@ export default function CollectionDetail() {
 
   return (
     <>
-      <Navbar />
-      <main
-        id="contenido"
-        tabIndex={-1}
-        className={`collection-detail${collection.theme ? ` collection-detail--${collection.theme}` : ''}`}
-      >
+      <div inert={lightboxIndex !== null ? true : undefined}>
+        <Navbar />
+        <main
+          id="contenido"
+          tabIndex={-1}
+          className={`collection-detail${collection.theme ? ` collection-detail--${collection.theme}` : ''}`}
+        >
         {/* Hero Banner */}
         <section className="collection-hero">
           <m.div
@@ -245,10 +246,11 @@ export default function CollectionDetail() {
             </dl>
           </m.section>
         )}
-      </main>
+        </main>
 
-      <RedStripe />
-      <Footer />
+        <RedStripe />
+        <Footer />
+      </div>
 
       <AnimatePresence>
         {lightboxIndex !== null && collection.images[lightboxIndex] && (
