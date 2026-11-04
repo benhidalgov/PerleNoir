@@ -247,4 +247,23 @@ function seoPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), seoPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Separa las dependencias grandes para que el navegador las cachee
+        // entre despliegues: el chunk de la app cambia con cada release.
+        manualChunks(id) {
+          if (id.includes('node_modules/framer-motion')) return 'vendor-motion';
+          if (
+            id.includes('node_modules/react-router') ||
+            id.includes('node_modules/react-dom') ||
+            id.includes('node_modules/react')
+          ) {
+            return 'vendor-react';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
 })

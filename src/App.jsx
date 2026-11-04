@@ -3,8 +3,6 @@ import { useEffect, useState, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import HomePage from './pages/HomePage';
 import NotFound from './pages/NotFound';
-import Entrance from './components/Entrance';
-import AmuletoIntro from './components/AmuletoIntro';
 import CustomCursor from './components/CustomCursor';
 import ErrorBoundary from './components/ErrorBoundary';
 import { EntranceShowcasedContext, EntranceVisibleContext } from './lib/entrance';
@@ -16,6 +14,10 @@ import {
 } from './lib/constants';
 
 const CollectionDetail = lazy(() => import('./pages/CollectionDetail'));
+// Las intros son decorativas y solo se muestran una vez por sesión (nunca con
+// reduced motion): se cargan aparte para no pagarlas al navegar por el sitio.
+const Entrance = lazy(() => import('./components/Entrance'));
+const AmuletoIntro = lazy(() => import('./components/AmuletoIntro'));
 
 /**
  * La entrada se ve una vez por sesión y nunca si el usuario pidió menos
@@ -169,10 +171,12 @@ function IntroController() {
           </ErrorBoundary>
         </div>
 
-        <AnimatePresence mode="wait">
-          {showEntrance && <Entrance key="entrance" onEnter={handleEnter} />}
-          {showAmuletoIntro && <AmuletoIntro key="amuleto-intro" onEnter={handleAmuletoEnter} />}
-        </AnimatePresence>
+        <Suspense fallback={null}>
+          <AnimatePresence mode="wait">
+            {showEntrance && <Entrance key="entrance" onEnter={handleEnter} />}
+            {showAmuletoIntro && <AmuletoIntro key="amuleto-intro" onEnter={handleAmuletoEnter} />}
+          </AnimatePresence>
+        </Suspense>
       </EntranceShowcasedContext.Provider>
     </EntranceVisibleContext.Provider>
   );
