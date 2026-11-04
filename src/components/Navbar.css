@@ -98,6 +98,12 @@
     width: 100%;
 }
 
+.navbar__link:focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
 /* Mobile Toggle */
 .navbar__toggle {
     display: none;
@@ -105,6 +111,12 @@
     gap: 5px;
     z-index: 1001;
     padding: 4px;
+    border-radius: 4px;
+}
+
+.navbar__toggle:focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 4px;
 }
 
 .navbar__toggle span {
@@ -177,5 +189,18 @@
         font-size: 2rem;
         color: var(--color-offwhite);
         letter-spacing: 0.05em;
+        padding: 4px 12px;
+        border-radius: 4px;
+        transition: color var(--transition-fast);
+    }
+
+    .navbar__mobile-link:hover {
+        color: var(--color-red-text);
+    }
+
+    .navbar__mobile-link:focus-visible {
+        outline: 2px solid var(--color-red);
+        outline-offset: 4px;
+        color: var(--color-red-text);
     }
 }
