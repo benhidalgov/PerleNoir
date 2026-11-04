@@ -54,6 +54,11 @@ Todo revisado por CDP (sin dependencias), oscuro y claro:
   versalitas (`AMULETO`, `text-transform: uppercase`, `letter-spacing: 0.22em`
   + `text-indent` compensatorio), glow conservado, verificado dark/light/mobile
   (commit `fae0e57`).
+- **Fuentes de Amuleto**: **hecho 04-11** — Belleza (títulos) + Montserrat
+  (cuerpo), self-hosted en `src/assets/fonts/` como el resto. Override de
+  `--font-heading`/`--font-body` + `font-family` en el scope
+  `collection-detail--amuleto` (commit `7f8bd11`). Navbar/footer/home siguen
+  en Bilment/Inter.
 
 ## Infra / repo
 
