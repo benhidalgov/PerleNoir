@@ -1,6 +1,320 @@
 {
   "$comment": "Generado por scripts/optimize-images.mjs — no editar a mano. Rutas relativas a la raíz de public/.",
   "collections": {
+    "amuleto": {
+      "images": {
+        "1 (1)": {
+          "file": "1-1",
+          "original": "1 (1)",
+          "width": 1400,
+          "height": 1050,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/1-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/1-1-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/1-1-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/1-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/1-1-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/1-1-1400.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/1-1-tiny.webp"
+        },
+        "10 (1)": {
+          "file": "10-1",
+          "original": "10 (1)",
+          "width": 1400,
+          "height": 1050,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/10-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/10-1-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/10-1-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/10-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/10-1-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/10-1-1400.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/10-1-tiny.webp"
+        },
+        "2 (1)": {
+          "file": "2-1",
+          "original": "2 (1)",
+          "width": 1400,
+          "height": 1050,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/2-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/2-1-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/2-1-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/2-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/2-1-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/2-1-1400.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/2-1-tiny.webp"
+        },
+        "3 (1)": {
+          "file": "3-1",
+          "original": "3 (1)",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/3-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/3-1-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/3-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/3-1-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/3-1-tiny.webp"
+        },
+        "4 (1)": {
+          "file": "4-1",
+          "original": "4 (1)",
+          "width": 1400,
+          "height": 1050,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/4-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/4-1-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/4-1-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/4-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/4-1-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/4-1-1400.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/4-1-tiny.webp"
+        },
+        "Compartimiento": {
+          "file": "Compartimiento",
+          "original": "Compartimiento",
+          "width": 1400,
+          "height": 1050,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compartimiento-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compartimiento-1000.webp"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/Compartimiento-1400.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compartimiento-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compartimiento-1000.avif"
+            },
+            {
+              "w": 1400,
+              "src": "collections/amuleto/optimized/Compartimiento-1400.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/Compartimiento-tiny.webp"
+        },
+        "Compresión 2": {
+          "file": "Compresi-n-2",
+          "original": "Compresión 2",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compresi-n-2-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compresi-n-2-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compresi-n-2-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compresi-n-2-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/Compresi-n-2-tiny.webp"
+        },
+        "compresión 1": {
+          "file": "compresi-n-1",
+          "original": "compresión 1",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-1-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-1-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-1-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-1-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/compresi-n-1-tiny.webp"
+        },
+        "compresión 3": {
+          "file": "compresi-n-3",
+          "original": "compresión 3",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-3-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-3-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-3-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-3-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/compresi-n-3-tiny.webp"
+        },
+        "compresión 4": {
+          "file": "compresi-n-4",
+          "original": "compresión 4",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-4-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-4-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/compresi-n-4-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/compresi-n-4-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/compresi-n-4-tiny.webp"
+        }
+      }
+    },
     "umbral-de-lucidez": {
       "images": {
         "SESION-02-14": {

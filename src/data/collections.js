@@ -46,9 +46,16 @@ function withImages(collection) {
   const cover =
     resolve({ file: collection.coverFile, alt: collection.title }) ?? images[0] ?? null;
 
+  // Sistemas modulares: misma resolución que images (srcset AVIF/WebP + blur-up).
+  const systems = (collection.systems ?? []).map((system) => ({
+    ...system,
+    image: resolve({ file: system.file, alt: system.alt }),
+  }));
+
   return {
     ...collection,
     images,
+    systems,
     cover,
     coverImage: cover?.src ?? null,
     coverImageSrcSet: cover?.srcSet,

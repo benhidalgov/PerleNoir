@@ -186,6 +186,65 @@
   color: var(--color-offwhite);
 }
 
+/* ---- Sistemas modulares ---- */
+.collection-systems {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md) var(--space-xl);
+}
+
+.collection-systems__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-offwhite);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.collection-systems__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.collection-systems__item {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(var(--color-black-rgb), 0.4);
+  border: 1px solid rgba(var(--color-red-rgb), 0.2);
+}
+
+/* ProgressiveImage renderiza un wrapper div: la clase cae ahí, no en el <img>.
+   Se anula height:100% (del componente) para que mande el aspect-ratio. */
+.progressive-image.collection-systems__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.collection-systems__body {
+  padding: var(--space-md);
+}
+
+.collection-systems__name {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-offwhite);
+  margin-bottom: var(--space-sm);
+}
+
+.collection-systems__text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(var(--color-offwhite-rgb), 0.78);
+}
+
+.collection-systems__text + .collection-systems__text {
+  margin-top: var(--space-sm);
+}
+
 /* ---- Gallery ---- */
 .collection-gallery {
   max-width: var(--max-width);
@@ -369,6 +428,10 @@
 
   .collection-details {
     gap: var(--space-md);
+  }
+
+  .collection-systems__grid {
+    grid-template-columns: 1fr;
   }
 }
 

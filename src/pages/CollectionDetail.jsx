@@ -184,6 +184,56 @@ export default function CollectionDetail() {
           </m.div>
         )}
 
+        {/* Sistemas modulares: una tarjeta por sistema, foto + copy */}
+        {collection.systems && collection.systems.length > 0 && (
+          <section className="collection-systems">
+            <m.h2
+              className="collection-systems__title"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              Sistemas modulares
+            </m.h2>
+
+            <div className="collection-systems__grid">
+              {collection.systems.map((system, i) =>
+                system.image ? (
+                  <m.article
+                    key={system.title}
+                    className="collection-systems__item"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ delay: i * 0.12, duration: 0.6 }}
+                  >
+                    <ProgressiveImage
+                      src={system.image.src}
+                      srcSet={system.image.srcSet}
+                      avifSrcSet={system.image.avifSrcSet}
+                      sizes="(max-width: 768px) 100vw, 460px"
+                      tinySrc={system.image.tiny}
+                      width={system.image.width}
+                      height={system.image.height}
+                      alt={system.image.alt}
+                      className="collection-systems__image"
+                    />
+                    <div className="collection-systems__body">
+                      <h3 className="collection-systems__name">{system.title}</h3>
+                      {system.description.map((paragraph) => (
+                        <p key={paragraph.slice(0, 40)} className="collection-systems__text">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  </m.article>
+                ) : null
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Gallery */}
         <section className="collection-gallery">
           <m.h2

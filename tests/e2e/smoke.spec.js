@@ -20,8 +20,9 @@ test.describe('routes', () => {
       'href',
       /^https?:\/\/[^/]+\/$/
     );
-    // Amuleto todavía no tiene fotos: la tarjeta muestra el nudo Pan Chang.
-    await expect(page.locator('.project-card__knot')).toHaveCount(1);
+    // Amuleto ya tiene cover: la tarjeta muestra la foto, no el nudo Pan Chang.
+    await expect(page.locator('.project-card__knot')).toHaveCount(0);
+    await expect(page.locator('.project-card__image')).toHaveCount(2);
   });
 
   test('collection page renders with its own metadata', async ({ page }) => {
@@ -43,6 +44,28 @@ test.describe('routes', () => {
     );
     await expect(page.locator('.collection-gallery__open')).toHaveCount(9);
     await expect(page.locator('.collection-gallery__index')).toHaveCount(9);
+  });
+
+  test('amuleto renders its modular systems section', async ({ page }) => {
+    await page.goto('/coleccion/amuleto');
+
+    await expect(page.getByRole('heading', { name: 'Amuleto' })).toBeVisible();
+
+    // Una tarjeta por sistema, con foto y copy.
+    const items = page.locator('.collection-systems__item');
+    await expect(items).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: 'Blusa con sistema de compresión oculto' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Pantalón con sobrefalda modular' })).toBeVisible();
+    await expect(page.locator('.collection-systems__text')).toHaveCount(4);
+
+    // Las fotos de sistema resuelven srcset real desde el manifiesto.
+    await expect(page.locator('.collection-systems__image img').first()).toHaveAttribute(
+      'src',
+      /collections\/amuleto\/optimized\//
+    );
+
+    // La galería de Amuleto: 5 editoriales + 3 detalles de sistema.
+    await expect(page.locator('.collection-gallery__open')).toHaveCount(8);
   });
 
   test('unknown route shows the 404 page', async ({ page }) => {

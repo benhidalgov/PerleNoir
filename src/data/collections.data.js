@@ -96,19 +96,86 @@ export const collectionsData = [
     title: 'Amuleto',
     subtitle: 'Lo que se lleva cerca para no perderse',
     description:
-      'Colección en preparación. ',
+      'Colección de vestuario autoral diseñada para el acompañamiento emocional ' +
+      'de personas con ansiedad social, integrando recursos sensoriales ocultos ' +
+      'y desmontables que buscan brindar confort y seguridad en la vida cotidiana.',
     tag: 'Colección 2026',
     year: '2026',
     // Tema propio de la colección: agrega collection-detail--<theme> en la
     // página y project-card__image--<theme> en la tarjeta del home.
     // La paleta vive en CollectionDetail.css / Projects.css (bloque Amuleto).
     theme: 'amuleto',
-    // Sin imágenes por ahora: la tarjeta usa el gradiente de reserva y la
-    // galería muestra el estado "Próximamente". Al tener fotos:
-    // 1. Poné los originales en raw/collections/amuleto/
-    // 2. Corré: node scripts/optimize-images.mjs
-    // 3. Agregá coverFile e images arriba.
-    images: [],
+    coverFile: '10 (1)',
+    images: [
+      {
+        file: '1 (1)',
+        alt: 'Detalle de la blusa rosa con placa dorada Amuleto y colgante de corazón',
+        caption: 'Placa Amuleto — la firma de la colección',
+      },
+      {
+        file: '10 (1)',
+        alt: 'Modelo con cabello rosado sentada en una banca de piedra con la blusa rosa',
+        caption: 'Un respiro en la ciudad',
+      },
+      {
+        file: '2 (1)',
+        alt: 'Modelo de cuerpo entero con blusa de manga abullonada y pantalón palazzo negro',
+        caption: 'Pantalón palazzo y blusa de manga abullonada',
+        detailFocus: '50% 45%',
+      },
+      {
+        file: '3 (1)',
+        alt: 'Modelo con top blanco, falda negra con lazo y chaqueta rosa al hombro',
+        caption: 'La chaqueta que se lleva cerca',
+        detailFocus: '50% 35%',
+      },
+      {
+        file: '4 (1)',
+        alt: 'Retrato de la modelo con cabello rosado, anteojos y blusa rosa',
+        caption: 'Calma en la mirada',
+        detailFocus: '50% 30%',
+      },
+      {
+        file: 'Compresión 2',
+        alt: 'Correa ajustable beige con herraje regulador sobre maniquí negro',
+        caption: 'Sistema de compresión — correa regulable',
+        detailFocus: '50% 50%',
+      },
+      {
+        file: 'compresión 3',
+        alt: 'Detalle de construcción con cinta beige sobre tejido rosa',
+        caption: 'Costura y cinta de ajuste',
+        detailFocus: '50% 50%',
+      },
+      {
+        file: 'compresión 4',
+        alt: 'Botones imantados dorados sobre el tejido rosa de la prenda',
+        caption: 'Botones imantados de apertura',
+        detailFocus: '50% 50%',
+      },
+    ],
+    // Sistemas modulares: una tarjeta por sistema, foto + copy en la página
+    // de la colección. `description` es un array de párrafos.
+    systems: [
+      {
+        title: 'Blusa con sistema de compresión oculto',
+        file: 'compresión 1',
+        alt: 'Top compresivo beige con presillas y ganchos sobre maniquí negro',
+        description: [
+          'Diseñada para acompañarte de manera discreta, nuestra blusa incorpora un sistema de compresión ajustable que, mediante la presión corporal, busca favorecer la sensación de calma frente a la inquietud y la sobreestimulación asociadas a la ansiedad.',
+          'Sus presillas interiores y ganchos permiten integrar o desmontar el top compresivo según tus necesidades, adaptando la prenda a distintos momentos del día. Además, cuenta con botones imantados que facilitan su apertura y cierre, proporcionando una experiencia de uso más cómoda e intuitiva.',
+        ],
+      },
+      {
+        title: 'Pantalón con sobrefalda modular',
+        file: 'Compartimiento',
+        alt: 'Bolsillo cuadrado discreto sobre el tejido gris de la sobrefalda',
+        description: [
+          'Nuestro conjunto de pantalón palazzo y sobrefalda combina versatilidad, funcionalidad y acompañamiento sensorial. Su diseño permite incorporar compartimentos amplios y discretos, mientras que el botón imantado del pantalón facilita su uso cotidiano.',
+          'La sobrefalda, ajustable, desmontable y reversible, cuenta con un bolsillo que puede utilizarse de manera visible u oculta, según tus preferencias. Sus compartimentos permiten llevar objetos de apego e incorporar bolsas de peso removibles en la sobrefalda, pensadas para favorecer la sensación de seguridad y confort durante momentos de ansiedad.',
+        ],
+      },
+    ],
     details: [
       { label: 'Temporada', value: '2026' },
       { label: 'Estado', value: 'En preparación' },
