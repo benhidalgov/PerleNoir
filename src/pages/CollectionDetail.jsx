@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { RedStripe } from '../components/LaceDivider';
 import ProgressiveImage from '../components/ProgressiveImage';
+import SystemsCarousel from '../components/SystemsCarousel';
 import Lightbox from '../components/Lightbox';
 import { usePageMeta } from '../lib/meta';
 import PanChangKnot from '../components/PanChangKnot';
@@ -196,6 +197,11 @@ export default function CollectionDetail() {
             >
               Sistemas modulares
             </m.h2>
+
+            {/* Detalles de sistema: fotos que antes vivían en la galería. */}
+            {collection.systemsGallery && collection.systemsGallery.length > 0 && (
+              <SystemsCarousel images={collection.systemsGallery} />
+            )}
 
             <div className="collection-systems__grid">
               {collection.systems.map((system, i) =>

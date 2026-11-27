@@ -170,6 +170,33 @@
           ],
           "tiny": "collections/amuleto/optimized/4-1-tiny.webp"
         },
+        "Compartimiento 2": {
+          "file": "Compartimiento-2",
+          "original": "Compartimiento 2",
+          "width": 1000,
+          "height": 1333,
+          "webp": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compartimiento-2-640.webp"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compartimiento-2-1000.webp"
+            }
+          ],
+          "avif": [
+            {
+              "w": 640,
+              "src": "collections/amuleto/optimized/Compartimiento-2-640.avif"
+            },
+            {
+              "w": 1000,
+              "src": "collections/amuleto/optimized/Compartimiento-2-1000.avif"
+            }
+          ],
+          "tiny": "collections/amuleto/optimized/Compartimiento-2-tiny.webp"
+        },
         "Compartimiento": {
           "file": "Compartimiento",
           "original": "Compartimiento",

@@ -64,8 +64,24 @@ test.describe('routes', () => {
       /collections\/amuleto\/optimized\//
     );
 
-    // La galería de Amuleto: 5 editoriales + 3 detalles de sistema.
-    await expect(page.locator('.collection-gallery__open')).toHaveCount(8);
+    // Carrusel de detalles: 4 fotos arriba de las tarjetas.
+    const carousel = page.locator('.systems-carousel');
+    await expect(carousel).toBeVisible();
+    await expect(page.locator('.systems-carousel__item')).toHaveCount(4);
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('01 / 04');
+
+    // Avanza y llega al final (el botón "siguiente" queda deshabilitado).
+    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('02 / 04');
+    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
+    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('04 / 04');
+    await expect(page.getByRole('button', { name: 'Detalle siguiente' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Detalle anterior' })).toBeEnabled();
+
+    // La galería de Amuleto queda en las 5 editoriales: los detalles se
+    // movieron al carrusel.
+    await expect(page.locator('.collection-gallery__open')).toHaveCount(5);
   });
 
   test('unknown route shows the 404 page', async ({ page }) => {

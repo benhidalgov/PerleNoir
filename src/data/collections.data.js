@@ -135,23 +135,29 @@ export const collectionsData = [
         caption: 'Calma en la mirada',
         detailFocus: '50% 30%',
       },
+    ],
+    // Detalles de sistema: van en el carrusel de la sección Sistemas modulares,
+    // no en la galería. El orden es el de las posiciones 6-9 de la galería.
+    systemsGallery: [
       {
         file: 'Compresión 2',
         alt: 'Correa ajustable beige con herraje regulador sobre maniquí negro',
-        caption: 'Sistema de compresión — correa regulable',
-        detailFocus: '50% 50%',
+        caption: 'Correa regulable del sistema de compresión',
       },
       {
         file: 'compresión 3',
         alt: 'Detalle de construcción con cinta beige sobre tejido rosa',
         caption: 'Costura y cinta de ajuste',
-        detailFocus: '50% 50%',
       },
       {
         file: 'compresión 4',
         alt: 'Botones imantados dorados sobre el tejido rosa de la prenda',
         caption: 'Botones imantados de apertura',
-        detailFocus: '50% 50%',
+      },
+      {
+        file: 'Compartimiento 2',
+        alt: 'Cierre imantado y cremallera dorada del pantalón en tejido negro',
+        caption: 'Botón imantado y cremallera del pantalón',
       },
     ],
     // Sistemas modulares: una tarjeta por sistema, foto + copy en la página

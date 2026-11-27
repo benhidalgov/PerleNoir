@@ -52,10 +52,16 @@ function withImages(collection) {
     image: resolve({ file: system.file, alt: system.alt }),
   }));
 
+  // Carrusel de detalles de la sección de sistemas.
+  const systemsGallery = (collection.systemsGallery ?? [])
+    .map((image) => resolve(image))
+    .filter(Boolean);
+
   return {
     ...collection,
     images,
     systems,
+    systemsGallery,
     cover,
     coverImage: cover?.src ?? null,
     coverImageSrcSet: cover?.srcSet,
