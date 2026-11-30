@@ -91,13 +91,15 @@ export default function SystemsCarousel({ images = [] }) {
               src={image.src}
               srcSet={image.srcSet}
               avifSrcSet={image.avifSrcSet}
-              sizes="(max-width: 768px) 78vw, 420px"
+              sizes="(max-width: 768px) 78vw, 368px"
               tinySrc={image.tiny}
               width={image.width}
               height={image.height}
               alt={image.alt}
-              className="systems-carousel__image"
             />
+            <span className="systems-carousel__index" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
             {image.caption && (
               <figcaption className="systems-carousel__caption">{image.caption}</figcaption>
             )}
