@@ -13,8 +13,7 @@
 
 .systems-carousel__track {
   /* Ancho de ítem en una sola variable: tiene que ser la misma columna que el
-     grid de la galería ((100% - 2 gaps) / 3). El ::after del track usa este
-     mismo valor para dejar el aire final que permite llegar al último snap. */
+     grid de la galería ((100% - 2 gaps) / 3). */
   --item: calc((100% - 2 * var(--space-sm)) / 3);
 
   display: flex;
@@ -35,17 +34,10 @@
   display: none;
 }
 
-/* Aire al final del track: sin él el último ítem no llega a su posición de
-   snap. Va como pseudo-elemento (y no como padding-inline-end) por dos
-   razones: el padding % achicaría la caja de contenido, y como flex-basis % se
-   resuelve contra esa caja, --item entraría en dependencia circular y el ancho
-   saldría mal; además un pseudo-elemento no es un <div> hijo, así que la
-   lógica que calcula el índice activo no lo cuenta como slide. */
-.systems-carousel__track::after {
-  content: '';
-  flex: 0 0 calc(100% - var(--item));
-}
-
+/* Sin aire al final del track: el scroll se corta donde termina la última foto,
+   así nunca queda un hueco vacío a la derecha. A cambio solo hay
+   `fotos - visibles + 1` posiciones de snap reales (4 fotos, 3 visibles ⇒ 2).
+   shortcut: si se agregan fotos al carrusel, revisar que sigan viéndose 3. */
 .systems-carousel__item {
   /* 3 visibles en desktop (misma columna que la galería), ~1.3 en mobile. */
   position: relative;

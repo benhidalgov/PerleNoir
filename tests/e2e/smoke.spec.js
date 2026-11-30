@@ -68,16 +68,21 @@ test.describe('routes', () => {
     const carousel = page.locator('.systems-carousel');
     await expect(carousel).toBeVisible();
     await expect(page.locator('.systems-carousel__item')).toHaveCount(4);
-    await expect(page.locator('.systems-carousel__counter')).toHaveText('01 / 04');
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('01 — 03');
 
-    // Avanza y llega al final (el botón "siguiente" queda deshabilitado).
-    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
-    await expect(page.locator('.systems-carousel__counter')).toHaveText('02 / 04');
-    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
-    await page.getByRole('button', { name: 'Detalle siguiente' }).click();
-    await expect(page.locator('.systems-carousel__counter')).toHaveText('04 / 04');
-    await expect(page.getByRole('button', { name: 'Detalle siguiente' })).toBeDisabled();
-    await expect(page.getByRole('button', { name: 'Detalle anterior' })).toBeEnabled();
+    // Con 4 fotos y 3 en pantalla solo hay 2 paradas: un clic y se llega al
+    // final sin dejar hueco vacío a la derecha.
+    const next = page.getByRole('button', { name: 'Detalle siguiente' });
+    const prev = page.getByRole('button', { name: 'Detalle anterior' });
+    await expect(next).toBeEnabled();
+    await next.click();
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('02 — 04');
+    await expect(next).toBeDisabled();
+    await expect(prev).toBeEnabled();
+
+    await prev.click();
+    await expect(page.locator('.systems-carousel__counter')).toHaveText('01 — 03');
+    await expect(next).toBeEnabled();
 
     // La galería de Amuleto queda en las 5 editoriales: los detalles se
     // movieron al carrusel.
