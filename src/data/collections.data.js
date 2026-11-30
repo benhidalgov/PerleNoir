@@ -142,12 +142,12 @@ export const collectionsData = [
       {
         file: 'Compresión 2',
         alt: 'Correa ajustable beige con herraje regulador sobre maniquí negro',
-        caption: 'Correa regulable del sistema de compresión',
+        caption: 'Pabilo desmontable del sistema de compresión',
       },
       {
         file: 'compresión 3',
         alt: 'Detalle de construcción con cinta beige sobre tejido rosa',
-        caption: 'Costura y cinta de ajuste',
+        caption: 'Presilla integrada',
       },
       {
         file: 'compresión 4',
