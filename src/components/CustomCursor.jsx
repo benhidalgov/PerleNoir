@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { m, useMotionValue, useSpring } from 'framer-motion';
+import { AmuletoMarkPaths } from './AmuletoMark';
 import './CustomCursor.css';
 
 const prefersReducedMotion = () =>
@@ -16,8 +17,8 @@ export default function CustomCursor() {
   );
 
   const { pathname } = useLocation();
-  // En Amuleto el cursor es un nudo Pan Chang (talismán de la colección);
-  // el resto del sitio conserva el corazón victoriano.
+  // En Amuleto el cursor es la marca de la colección; el resto del sitio
+  // conserva el corazón victoriano.
   const isAmuleto = pathname === '/coleccion/amuleto';
 
   const cursorX = useMotionValue(-100);
@@ -111,37 +112,10 @@ export default function CustomCursor() {
         />
 
         {isAmuleto ? (
-          /* Nudo Pan Chang en rombo (ref. del usuario): contorno de rombo con
-             un lazo en cada punta, tejido interior con over/under y tassel
-             colgando del lazo inferior al ancla de clic. */
-          <g stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {/* Contorno: 4 lazos en las puntas + 4 aristas rectas */}
-            <g strokeWidth="1.3">
-              <path d="M 17.17,7.83 C 15.6,4.4 17.6,1.8 20,1.8 C 22.4,1.8 24.4,4.4 22.83,7.83" />
-              <path d="M 26.17,11.17 C 29.6,9.6 32.2,11.6 32.2,14 C 32.2,16.4 29.6,18.4 26.17,16.83" />
-              <path d="M 22.83,20.17 C 24.4,23.6 22.4,26.2 20,26.2 C 17.6,26.2 15.6,23.6 17.17,20.17" />
-              <path d="M 13.83,16.83 C 10.4,18.4 7.8,16.4 7.8,14 C 7.8,11.6 10.4,9.6 13.83,11.17" />
-              <path d="M 22.83,7.83 L 26.17,11.17" />
-              <path d="M 26.17,16.83 L 22.83,20.17" />
-              <path d="M 17.17,20.17 L 13.83,16.83" />
-              <path d="M 13.83,11.17 L 17.17,7.83" />
-            </g>
-            {/* Tejido interior: gaps en los 4 cruces (over/under alternado) */}
-            <g strokeWidth="1.1">
-              <path d="M 17,8 L 21.94,12.94 M 24.06,15.06 L 26,17" />
-              <path d="M 14,11 L 15.94,12.94 M 18.06,15.06 L 23,20" />
-              <path d="M 23,8 L 21.06,9.94 M 18.94,12.06 L 14,17" />
-              <path d="M 26,11 L 21.06,15.94 M 18.94,18.06 L 17,20" />
-            </g>
-            {/* Tassel: se balancea en hover desde el punto de suspensión */}
-            <m.g
-              animate={isHovering ? { rotate: [0, 14, -12, 10, -6, 0] } : { rotate: 0 }}
-              transition={isHovering ? { repeat: Infinity, duration: 2.2, ease: 'easeInOut' } : { duration: 0.4 }}
-              style={{ originX: '20px', originY: '26.2px' }}
-            >
-              <path d="M 20,26.2 V 31" strokeWidth="1.2" />
-              <path d="M 20,31 L 17.4,35.6 M 20,31 V 36.2 M 20,31 L 22.6,35.6" strokeWidth="1" />
-            </m.g>
+          /* Marca de Amuleto: 16 formas rellenas escaladas al cuadro de 40×40,
+             centradas arriba para dejar libre el ancla de clic de abajo. */
+          <g transform="translate(7.7 3) scale(0.04)" fill="currentColor">
+            <AmuletoMarkPaths />
           </g>
         ) : (
           <>

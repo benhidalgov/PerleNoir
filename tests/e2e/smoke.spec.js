@@ -20,8 +20,8 @@ test.describe('routes', () => {
       'href',
       /^https?:\/\/[^/]+\/$/
     );
-    // Amuleto ya tiene cover: la tarjeta muestra la foto, no el nudo Pan Chang.
-    await expect(page.locator('.project-card__knot')).toHaveCount(0);
+    // Amuleto ya tiene cover: la tarjeta muestra la foto, no la marca.
+    await expect(page.locator('.project-card__mark')).toHaveCount(0);
     await expect(page.locator('.project-card__image')).toHaveCount(2);
   });
 

@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { m } from 'framer-motion';
 import { EASE } from '../lib/motion';
-import PanChangKnot from './PanChangKnot';
+import AmuletoMark from './AmuletoMark';
 import './AmuletoIntro.css';
 
 /**
- * Intro de la colección Amuleto: el nudo Pan Chang se arma gigante en el centro
- * y, cuando el tassel termina, se inscribe AMULETO debajo. El overlay sale con
+ * Intro de la colección Amuleto: la marca aparece gigante en el centro, forma
+ * por forma, y cuando termina se inscribe AMULETO debajo. El overlay sale con
  * fade + blur + scale (igual que la telaraña del sitio). Click/Enter/Esc la
  * saltean; no se monta con prefers-reduced-motion (lo decide App).
  */
@@ -28,7 +28,7 @@ export default function AmuletoIntro({ onEnter }) {
       transition={{ duration: 0.45, ease: EASE }}
       onClick={() => onEnter?.()}
     >
-      <PanChangKnot className="amuleto-intro__knot" />
+      <AmuletoMark className="amuleto-intro__mark amuleto-mark--stagger" />
       <m.h1
         className="amuleto-intro__title"
         initial={{ opacity: 0, filter: 'blur(10px)' }}

@@ -134,13 +134,14 @@
     position: relative;
 }
 
-/* Amuleto sin fotos todavía: el nudo Pan Chang hace de imagen de portada. */
-.project-card__knot {
+/* Amuleto sin fotos todavía: la marca hace de imagen de portada. */
+.project-card__mark {
     position: absolute;
     top: 50%;
     left: 64%;
     width: clamp(120px, 26%, 260px);
     height: auto;
+    aspect-ratio: 615.04 / 701;
     transform: translate(-50%, -50%);
     color: #f7cac9;
     opacity: 0.9;
@@ -148,7 +149,7 @@
     pointer-events: none;
 }
 
-[data-theme='light'] .project-card__knot {
+[data-theme='light'] .project-card__mark {
     color: #473442;
     filter: drop-shadow(0 0 20px rgba(71, 52, 66, 0.25));
 }

@@ -86,7 +86,7 @@ function ScrollManager({ ready }) {
 
 /**
  * Decide qué intro se muestra según la ruta:
- *  - /coleccion/amuleto → el nudo Pan Chang (reemplaza la telaraña ahí).
+ *  - /coleccion/amuleto → la marca de la colección (reemplaza la telaraña ahí).
  *  - cualquier otra ruta → la telaraña global, una vez por sesión.
  * Mientras cualquiera de las dos cubre el sitio, el contenido queda inert.
  */
@@ -94,7 +94,7 @@ function IntroController() {
   const { pathname } = useLocation();
   const isAmuleto = pathname === '/coleccion/amuleto';
 
-  // La telaraña no se muestra en la ruta de Amuleto: el nudo la reemplaza.
+  // La telaraña no se muestra en la ruta de Amuleto: la marca la reemplaza.
   const [showEntrance, setShowEntrance] = useState(() => shouldShowEntrance() && !isAmuleto);
   const [entranceShowcased] = useState(showEntrance);
 

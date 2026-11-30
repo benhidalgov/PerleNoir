@@ -10,7 +10,7 @@ import ProgressiveImage from '../components/ProgressiveImage';
 import SystemsCarousel from '../components/SystemsCarousel';
 import Lightbox from '../components/Lightbox';
 import { usePageMeta } from '../lib/meta';
-import PanChangKnot from '../components/PanChangKnot';
+import AmuletoMark from '../components/AmuletoMark';
 import './CollectionDetail.css';
 
 export default function CollectionDetail() {
@@ -129,8 +129,8 @@ export default function CollectionDetail() {
             </m.p>
 
             {collection.theme === 'amuleto' && (
-              /* La misma firma que el cursor, dibujándose al entrar. */
-              <PanChangKnot className="amuleto-knot" />
+              /* La misma firma que el cursor, apareciendo forma por forma. */
+              <AmuletoMark className="amuleto-mark amuleto-mark--stagger" />
             )}
 
             <m.div

@@ -30,7 +30,7 @@
   filter: drop-shadow(0px 4px 8px rgba(var(--color-red-rgb), 0.4));
 }
 
-/* Amuleto: el nudo Pan Chang con la paleta TCX de la colección.
+/* Amuleto: la marca de la colección con la paleta TCX.
    El cursor vive fuera del scope collection-detail, así que lleva sus propios
    valores (Lavender en reposo, Rose Quartz en hover) en vez de las variables
    de la casa. */

@@ -3,7 +3,7 @@ import { m } from 'framer-motion';
 import { EASE, stagger } from '../lib/motion';
 import { getCollections } from '../data/collections';
 import ProgressiveImage from './ProgressiveImage';
-import PanChangKnot from './PanChangKnot';
+import AmuletoMark from './AmuletoMark';
 import './Projects.css';
 
 const collections = getCollections();
@@ -82,9 +82,9 @@ export default function Projects() {
                           }
                     }
                   >
-                    {/* Amuleto aún no tiene fotos: el nudo es su imagen. */}
+                    {/* Amuleto aún no tiene fotos: la marca es su imagen. */}
                     {collection.theme === 'amuleto' && (
-                      <PanChangKnot className="project-card__knot" />
+                      <AmuletoMark className="project-card__mark" />
                     )}
                   </div>
                 )}

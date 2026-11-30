@@ -1,0 +1,27 @@
+/* ==========================================
+   Amuleto Mark — entrada escalonada de la marca
+   Las 16 formas aparecen en orden. `--i` lo pone el
+   componente, así no hacen falta 16 reglas nth-child.
+   Solo la agregan quien anima (intro y hero); la
+   tarjeta del home y el cursor no la llevan.
+   ========================================== */
+
+.amuleto-mark--stagger path {
+  opacity: 0;
+  animation: amuleto-mark-in 0.5s ease-out both;
+  animation-delay: calc(0.15s + var(--i) * 55ms);
+}
+
+@keyframes amuleto-mark-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respeta prefers-reduced-motion: la marca aparece completa al tiro */
+@media (prefers-reduced-motion: reduce) {
+  .amuleto-mark--stagger path {
+    animation: none;
+    opacity: 1;
+  }
+}
